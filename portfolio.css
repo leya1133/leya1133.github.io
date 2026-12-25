@@ -117,3 +117,30 @@ dd{margin-bottom:8px}
 .paper h1{max-width:none}
 }
 @media(max-width:650px){.actions{justify-content:stretch}.open{letter-spacing:.03em}.hero{padding-bottom:22px}}
+
+[hidden]{display:none!important}
+.explore{display:block;width:fit-content;margin:-20px 0 20px;color:var(--blue);font-weight:600}
+#qubit{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:5%;padding:42px 4%;background:var(--wash);border-bottom:1px solid var(--line)}
+.dial svg{display:block;width:100%;max-width:440px;margin:auto;color:var(--blue);touch-action:none;cursor:crosshair;user-select:none}
+.dial text{fill:var(--ink);font:13px monospace;text-anchor:middle}
+.tick circle{fill:var(--paper);stroke:var(--blue)}
+.current circle{fill:var(--blue)}
+.current text{fill:var(--paper)}
+#measure:disabled{opacity:.75}
+.controls h2{margin:10px 0;font-size:clamp(32px,4vw,50px)}
+.controls p{font-size:15px;margin:10px 0}
+.controls label,.prob,#reading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:600 14px monospace;color:var(--blue)}
+#theta{width:100%;margin:0;height:35px;accent-color:var(--blue);cursor:pointer}
+.parts{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+#qubit button{border-radius:5px;width:auto;height:auto;font:600 14px/1.4 'Segoe UI',sans-serif;padding:9px 12px}
+.parts button[aria-pressed=true]{color:var(--blue);border-color:currentColor;background:var(--paper)}
+#all{display:inline-block;margin:10px}
+#reading{padding:20px 0;border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){#qubit:has(#measure:disabled) #vector{transition:transform .4s ease-in-out}}
+@media(max-width:800px){
+#qubit{grid-template-columns:1fr;gap:12px;padding:20px 4%}
+.dial svg{max-width:290px}
+.parts{margin:12px 0}
+#qubit button{font-size:13px;padding:8px}
+.explore{margin:0 0 16px}
+}

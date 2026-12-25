@@ -46,10 +46,31 @@ async function check() {
       }
       console.log(width, 'OK')
     }
+    await page.emulateMedia({reducedMotion:'reduce'})
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({width,height:850})
+      await page.goto(pathToFileURL('index.html').href)
+      await page.click('.explore')
+      const dial = await page.locator('.dial svg').boundingBox()
+      await page.mouse.click(dial.x + dial.width * .84, dial.y + dial.height / 2)
+      assert.equal(await page.inputValue('#theta'), '90')
+      for (const [i,id] of ['research','kuayz','deneyim','projeler','sertifikalar'].entries()) {
+        await page.click('[data-part=' + id + ']')
+        if (i === 0 || i === 4) await page.locator('#theta').press(i ? 'End' : 'Home')
+        await page.click('#measure')
+        await page.waitForSelector('#'+id+':visible')
+        await page.waitForSelector('#reading:visible')
+        assert.equal(await page.locator('main section:visible').count(),1)
+        if (!i || i === 4) assert.ok((await page.textContent('#reading')).includes(i ? '|1⟩':'|0⟩'))
+        await page.click('#reading a')
+      }
+      await page.click('#all')
+      assert.equal(await page.locator('main section:visible').count(),5)
+      console.log('Qubit',width,'OK')
+    }
     assert.deepEqual(errors, [])
   } finally {
     await browser.close()
   }
 }
 check()
-

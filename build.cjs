@@ -1,4 +1,4 @@
-const fs=require('node:fs')
+﻿const fs=require('node:fs')
 const site='https://portfolyo-seven-beta.vercel.app/'
 const github='https://github.com/leya1133'
 const linkedin='https://www.linkedin.com/in/layan-bassout-6055172a5/'
@@ -97,7 +97,9 @@ for(const en of [false,true]){
  <p>${desc} <b>${t('GNO 3,35/4,00','GPA 3.35/4.00')}</b></p>
  <div class="actions"><a class="primary" href="#research">${t('Araştırmalarımı incele','Explore research')} ↓</a><a class="secondary" download href="Layan_CV_2026.pdf">${t("CV’yi indir","Download CV")} ↓</a><a href="${github}">GitHub ↗</a><a href="${linkedin}">LinkedIn ↗</a></div></div>
  <div class="portrait"><svg viewBox="0 0 420 360" aria-hidden="true">${Array.from({length:12},(_,i)=>`<ellipse cx="210" cy="180" rx="206" ry="119" transform="rotate(${-42+i*6} 210 180)"/>`).join('')}</svg><figure><img src="media/profil.webp" width="500" height="500" alt="Layan Bassout" fetchpriority="high"><figcaption>Fig. 01 <span>Fırat ${t('Üniversitesi','University')} · TR</span></figcaption></figure></div></div>
+ <a class="explore" hidden href="#qubit">|ψ⟩ · ${t("Kübitle keşfet","Explore with a qubit")} ↓</a>
  <div class="metrics">${metrics.map(([v,l],i)=>`<a href="${i===3?'#kuayz':file('compiler')}"><em>${v}</em>${l}</a>`).join('')}</div>
+ ${require('./qubit.cjs')(t,nav)}
  ${section('research','01',t('Kuantum araştırmaları','Quantum research'),research)}
  ${section('kuayz','02',t('KUAYZ · Kuantum Yapay Zekâ Topluluğu','KUAYZ · Quantum AI Club'),`<article class="job"><div><small>Core Team · ${t('Fırat Üniversitesi','Fırat University')}</small><h3>2, 4 &amp; 7 ${t('Aralık','December')} 2026</h3><p>${t('Prof. Dr. Mehmet Karaköse danışmanlığında ilk kuantum eğitim serisinin organizasyonunda yer aldım. 150’den fazla katılımcıyla kuantum hesaplamayı, kuantum bilgisayarları ve yazılım ekosistemini ele aldık.','I helped organise our first quantum training series under the guidance of Prof. Dr. Mehmet Karaköse. More than 150 participants joined sessions on quantum computing, quantum computers and the software ecosystem.')}</p></div>${gallery(['kuayz-sertifika'],t('KUAYZ belgesi','KUAYZ certificate'))}</article>`)}
  ${section('deneyim','03',nav.deneyim,jobs.map(([company,role,date,photos,copy])=>`<article class="job"><div><small>${date} · ${role}</small><h3>${company==='Prodrom'?'<a href="https://www.prodrom.com/">Prodrom ↗</a>':company}</h3><div>${copy}</div></div>${gallery(photos,company)}</article>`).join(''))}
