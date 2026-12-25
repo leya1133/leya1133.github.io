@@ -89,7 +89,6 @@ for(const en of [false,true]){
  }).join('')
  const section=(id,num,name,html)=>`<section id="${id}"><h2><small>${num} /</small> ${name}</h2>${html}</section>`
  const desc=t('Fırat Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim. Yapay zekâ sistemleri geliştiriyor, kuantum yazılımının güvenilirliğini araştırıyorum.','I’m a final-year Software Engineering student at Fırat University. I build AI systems and research quantum software reliability.')
- const metrics=[['500',t('Kuantum devresi · C + D','Quantum circuits · C + D')],['5',t('Qiskit optimizasyon ve dönüşüm geçişi','Qiskit optimisation and transformation passes')],[t('%94,96','94.96%'),t('Yapay hata tespiti · C modülü','Injected faults detected · module C')],['150+',t('KUAYZ eğitim katılımcısı','KUAYZ series participants')]]
  const labels=t('Problem|Katkım|Teknik yaklaşım|Mühendislik zorluğu|Durum|Yetkinlikler','Problem|My contribution|Approach|Engineering challenge|Status|Skills').split('|')
  page('index','Layan Bassout | AI Engineer &amp; Quantum Computing Researcher',desc,`
  <div class="hero"><div><small class="open">${availability}</small>
@@ -98,7 +97,6 @@ for(const en of [false,true]){
  <div class="actions"><a class="primary" href="#research">${t('Araştırmalarımı incele','Explore research')} ↓</a><a class="secondary" download href="Layan_CV_2026.pdf">${t("CV’yi indir","Download CV")} ↓</a><a href="${github}">GitHub ↗</a><a href="${linkedin}">LinkedIn ↗</a></div></div>
  <div class="portrait"><svg viewBox="0 0 420 360" aria-hidden="true">${Array.from({length:12},(_,i)=>`<ellipse cx="210" cy="180" rx="206" ry="119" transform="rotate(${-42+i*6} 210 180)"/>`).join('')}</svg><figure><img src="media/profil.webp" width="500" height="500" alt="Layan Bassout" fetchpriority="high"><figcaption>Fig. 01 <span>Fırat ${t('Üniversitesi','University')} · TR</span></figcaption></figure></div></div>
  <a class="explore" hidden href="#qubit">|ψ⟩ · ${t("Kübitle keşfet","Explore with a qubit")} ↓</a>
- <div class="metrics">${metrics.map(([v,l],i)=>`<a href="${i===3?'#kuayz':file('compiler')}"><em>${v}</em>${l}</a>`).join('')}</div>
  ${require('./qubit.cjs')(t,nav)}
  ${section('research','01',t('Kuantum araştırmaları','Quantum research'),research)}
  ${section('kuayz','02',t('KUAYZ · Kuantum Yapay Zekâ Topluluğu','KUAYZ · Quantum AI Club'),`<article class="job"><div><small>Core Team · ${t('Fırat Üniversitesi','Fırat University')}</small><h3>2, 4 &amp; 7 ${t('Aralık','December')} 2026</h3><p>${t('Prof. Dr. Mehmet Karaköse danışmanlığında ilk kuantum eğitim serisinin organizasyonunda yer aldım. 150’den fazla katılımcıyla kuantum hesaplamayı, kuantum bilgisayarları ve yazılım ekosistemini ele aldık.','I helped organise our first quantum training series under the guidance of Prof. Dr. Mehmet Karaköse. More than 150 participants joined sessions on quantum computing, quantum computers and the software ecosystem.')}</p></div>${gallery(['kuayz-sertifika'],t('KUAYZ belgesi','KUAYZ certificate'))}</article>`)}
