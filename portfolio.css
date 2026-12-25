@@ -1,11 +1,11 @@
-﻿*{box-sizing:border-box}
-:root{--paper:#faf9f5;--ink:#151d30;--muted:#475167;--blue:#1749bd;--line:#c8ccd3;--wash:#eef2fb;--serif:Georgia,'Times New Roman',serif}
-[data-theme=dark]{color-scheme:dark;--paper:#111722;--ink:#f7f6f0;--muted:#c3cde1;--blue:#91b5ff;--line:#424e65;--wash:#1b263d}
+*{box-sizing:border-box}
+:root{--paper:#faf8ff;--ink:#211733;--muted:#514865;--accent:#6932bd;--teal:#00756d;--line:#d4cbe3;--wash:#efeafb;--serif:Georgia,'Times New Roman',serif}
+[data-theme=dark]{color-scheme:dark;--paper:#151122;--ink:#fcf7ff;--muted:#d3c9e5;--accent:#c4a4ff;--teal:#63e5cf;--line:#4c4064;--wash:#251e39}
 body{background:var(--paper);color:var(--ink);width:min(1160px,89%);margin:auto;font:16px/1.6 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
 a{color:inherit;text-decoration:none}
-a:hover,summary:hover,.link,i,.tech,.tools b,small{color:var(--blue)}
+a:hover,summary:hover,.link,i,.tech,.tools b,small{color:var(--accent)}
 a:hover{text-decoration:underline;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .skip{position:absolute;top:-80px;background:var(--paper)}
 .skip:focus{top:4px;z-index:3}
 header,nav,.tools,.actions,figcaption{display:flex;align-items:center;justify-content:space-between}
@@ -18,7 +18,7 @@ button{border:1px solid var(--line);border-radius:50%;background:none;color:inhe
 .hero,.job,.study{display:grid;grid-template-columns:58% 38%;gap:4%;align-items:center;padding:46px 0}
 small,figcaption{font:600 12px/1.6 'Courier New',monospace;letter-spacing:.07em;text-transform:uppercase}
 .open{display:flex;align-items:center;gap:12px}
-.open:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--wash);flex:none}
+.open:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--wash);flex:none}
 h1,h2,h3,em,summary{font:normal 1em/1.08 var(--serif);letter-spacing:-.04em;margin:0}
 h1{font-size:clamp(56px,7.25vw,98px);margin:20px 0 9px;letter-spacing:-.065em}
 strong{display:block;font-size:clamp(17px,1.8vw,24px);letter-spacing:-.035em;line-height:1.25}
@@ -26,24 +26,24 @@ p,.job,.metrics,dd{color:var(--muted)}
 .hero p{max-width:560px;margin:19px 0 27px;font-size:17px}
 .hero b{white-space:nowrap;color:var(--ink)}
 .actions{justify-content:start;gap:18px;flex-wrap:wrap}
-.primary,.secondary{padding:12px 17px;border:1px solid var(--blue);border-radius:5px;color:var(--blue)}
-.primary,.primary:hover{background:var(--blue);color:var(--paper)}
+.primary,.secondary{padding:12px 17px;border:1px solid var(--accent);border-radius:5px;color:var(--accent)}
+.primary,.primary:hover{background:var(--accent);color:var(--paper)}
 .portrait{display:grid;place-items:center;position:relative;isolation:isolate;background:radial-gradient(var(--line) .8px,transparent 1px) center/15px 15px;aspect-ratio:1.18}
-.portrait svg{width:100%;position:absolute;fill:none;stroke:var(--blue);stroke-width:.85;z-index:-1}
+.portrait svg{width:100%;position:absolute;fill:none;stroke:var(--accent);stroke-width:.85;z-index:-1}
 figure{margin:0}
 .portrait figure{background:white;padding:11px 11px 0;width:65%;transform:rotate(4deg);box-shadow:0 7px 22px #14275025}
 img{display:block;width:100%;height:auto}
-.portrait figcaption{font-size:10px;color:#17336c;padding:10px 0}
+.portrait figcaption{font-size:10px;color:#512787;padding:10px 0}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ink);padding:27px 0;font-size:14px;line-height:1.35}
 .metrics a{padding:0 12px 0 10%;border-left:1px solid var(--line)}
 .metrics a:first-child{padding-left:0;border:0}
-em{display:block;font-size:clamp(36px,4vw,56px);color:var(--blue);margin-bottom:6px}
+em{display:block;font-size:clamp(36px,4vw,56px);color:var(--accent);margin-bottom:6px}
 section,footer{padding:74px 0 12px}
 h2{font-size:clamp(35px,4.3vw,60px);margin-bottom:35px}
 h2 small{vertical-align:middle;margin-right:14px}
 h3{font-size:clamp(30px,3vw,42px);margin:12px 0;color:var(--ink)}
 .job,.study,details,.course,footer{border-top:1px solid var(--line)}
-.plot,.paper figure,.flow{background:var(--wash);padding:24px;text-align:center;color:var(--blue)}
+.plot,.paper figure,.flow{background:var(--wash);padding:24px;text-align:center;color:var(--accent)}
 .plot svg{width:100%}
 .photos{display:flex;flex-wrap:wrap;gap:10px}
 .photos a{flex:1 1 125px}
@@ -51,7 +51,7 @@ h3{font-size:clamp(30px,3vw,42px);margin:12px 0;color:var(--ink)}
 #kuayz img,details img{object-fit:contain;background:var(--wash)}
 details{padding:24px 0}
 summary{cursor:pointer;font-size:clamp(24px,2.6vw,35px);display:flex;justify-content:space-between}
-summary:after{content:'+';color:var(--blue)}
+summary:after{content:'+';color:var(--accent)}
 details[open] summary:after{content:'−'}
 dl,.course{display:grid;grid-template-columns:23% 1fr;gap:12px}
 dt{font-weight:600}
@@ -75,7 +75,7 @@ footer a{margin-right:18px;display:inline-block}
 .flow li:nth-child(n+4):not(:last-child):after{content:'←';left:-22px}
 .bar{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;margin-top:16px}
 meter{width:100%;height:26px}
-meter::-webkit-meter-optimum-value{background:var(--blue)}
+meter::-webkit-meter-optimum-value{background:var(--accent)}
 @media(max-width:1000px){
 .hero{grid-template-columns:62% 34%}
 .actions{gap:12px;font-size:13px}
@@ -119,24 +119,24 @@ dd{margin-bottom:8px}
 @media(max-width:650px){.actions{justify-content:stretch}.open{letter-spacing:.03em}.hero{padding-bottom:22px}}
 
 [hidden]{display:none!important}
-.explore{display:block;width:fit-content;margin:-20px 0 20px;color:var(--blue);font-weight:600}
+.explore{display:block;width:fit-content;margin:-20px 0 20px;color:var(--accent);font-weight:600}
 #qubit{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:5%;padding:42px 4%;background:var(--wash);border-bottom:1px solid var(--line)}
-.dial svg{display:block;width:100%;max-width:440px;margin:auto;color:var(--blue);touch-action:none;cursor:crosshair;user-select:none}
+.dial svg{display:block;width:100%;max-width:440px;margin:auto;color:var(--accent);touch-action:none;cursor:crosshair;user-select:none}
 .dial text{fill:var(--ink);font:13px monospace;text-anchor:middle}
-.tick circle{fill:var(--paper);stroke:var(--blue)}
-.current circle{fill:var(--blue)}
+.tick circle{fill:var(--paper);stroke:var(--accent)}
+.current circle{fill:var(--accent)}
 .current text{fill:var(--paper)}
 #measure:disabled{opacity:.75}
 .controls h2{margin:10px 0;font-size:clamp(32px,4vw,50px)}
 .controls p{font-size:15px;margin:10px 0}
-.controls label,.prob,#reading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:600 14px monospace;color:var(--blue)}
-#theta{width:100%;margin:0;height:35px;accent-color:var(--blue);cursor:pointer}
+.controls label,.prob,#reading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:600 14px monospace;color:var(--accent)}
+#theta{width:100%;margin:0;height:35px;accent-color:var(--accent);cursor:pointer}
 .parts{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
 #qubit button{border-radius:5px;width:auto;height:auto;font:600 14px/1.4 'Segoe UI',sans-serif;padding:9px 12px}
-.parts button[aria-pressed=true]{color:var(--blue);border-color:currentColor;background:var(--paper)}
+.parts button[aria-pressed=true]{color:var(--accent);border-color:currentColor;background:var(--paper)}
 #all{display:inline-block;margin:10px}
 #reading{padding:20px 0;border-bottom:1px solid var(--line)}
-@media(prefers-reduced-motion:no-preference){#qubit:has(#measure:disabled) #vector{transition:transform .4s ease-in-out}}
+@media(prefers-reduced-motion:no-preference){#qubit:has(#measure:disabled) #vector{transition:transform .52s cubic-bezier(.23,.8,.25,1.18)}}
 @media(max-width:800px){
 #qubit{grid-template-columns:1fr;gap:12px;padding:20px 4%}
 .dial svg{max-width:290px}
@@ -144,3 +144,40 @@ dd{margin-bottom:8px}
 #qubit button{font-size:13px;padding:8px}
 .explore{margin:0 0 16px}
 }
+
+/* Two colours distinguish the basis states throughout the dial. */
+.open,.tech,#one,.metrics a:nth-child(even) em,#vector,.explore,#reading output{color:var(--teal)}
+.open:before{background:var(--teal)}
+.portrait ellipse:nth-child(3n){stroke:var(--teal)}
+.portrait ellipse:nth-child(4n){stroke-dasharray:4 7}
+.hero i{background:linear-gradient(110deg,var(--accent) 25%,var(--teal));background-clip:text;color:transparent;padding-right:.09em}
+#qubit{background:radial-gradient(ellipse at 18% 60%,color-mix(in srgb,var(--teal) 11%,transparent),transparent 58%),var(--wash)}
+.distribution{margin-top:10px;height:6px;border-radius:6px;overflow:hidden;background:var(--teal)}
+.distribution:before{content:"";display:block;background:var(--accent);height:100%;width:var(--p0)}
+@keyframes enter{from{opacity:.3;transform:translateY(14px)}}
+@keyframes orbit{from{transform:rotate(-24deg)}to{transform:rotate(0)}}
+@keyframes pulse{0%{opacity:.85;transform:scale(.22)}100%{opacity:0;transform:scale(1.12)}}
+@keyframes trace{from{stroke-dashoffset:105}to{stroke-dashoffset:0}}
+@keyframes selectTick{50%{transform:scale(1.24)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero h1,.hero strong,.hero p,.actions,.metrics{animation:enter .55s ease-out backwards}
+  .hero strong{animation-delay:.08s}
+  .hero p{animation-delay:.16s}
+  .actions{animation-delay:.22s}
+  .metrics{animation-delay:.28s}
+  .portrait svg{animation:orbit 2.5s ease-out}
+  .portrait ellipse:nth-child(4n){animation:trace 4s linear}
+  .portrait figure,.primary,.secondary,.metrics em,.photos img,.parts button,#theme{transition:transform .28s ease,background-color .3s,color .3s}
+  .portrait:hover figure{transform:rotate(-2deg) scale(1.03)}
+  .primary:hover,.secondary:hover,.metrics a:hover em,.photos a:hover img,.parts button:hover{transform:translateY(-4px)}
+  #theme:hover{transform:rotate(40deg)}
+  body{transition:background-color .32s,color .32s}
+  .distribution:before{transition:width .16s ease-out}
+  .current circle{animation:selectTick .34s ease-out}
+  #qubit:has(#measure:disabled) .wave{animation:pulse .7s ease-out}
+  #qubit:has(#measure:disabled) #vector circle:first-of-type{animation:selectTick .5s;transform-box:fill-box;transform-origin:center}
+  .arrive,details[open]>:not(summary),#reading:not([hidden]){animation:enter .55s ease-out}
+  .arrive .plot polyline{stroke-dasharray:1;animation:draw 1.2s ease-out backwards}
+}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(forced-colors:active){.hero i{color:CanvasText;background:none}}

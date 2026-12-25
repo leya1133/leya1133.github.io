@@ -23,7 +23,7 @@
     <div class="dial">
       <svg viewBox="-170 -155 340 310" aria-hidden="true">
         <defs><radialGradient id="orb" cx="32%" cy="22%" r="82%">
-          <stop stop-color="var(--paper)"/><stop offset="1" stop-color="var(--blue)" stop-opacity=".17"/>
+          <stop stop-color="var(--paper)"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".17"/>
         </radialGradient></defs>
         <circle r="114" fill="url(#orb)" stroke="currentColor"/>
         <g fill="none" stroke="currentColor" opacity=".34">
@@ -36,7 +36,7 @@
         <path d="M0 -114 A114 114 0 0 1 0 114" fill="none" stroke="currentColor" stroke-width="2"/>
         <g class="tick" transform="translate(43.57139620686758 -134.09896879761664)"><circle r="14"/><text y="4">01</text></g><g class="tick" transform="translate(114.07139620686759 -82.87772057323872)"><circle r="14"/><text y="4">02</text></g><g class="tick" transform="translate(141 -8.63375993398884e-15)"><circle r="14"/><text y="4">03</text></g><g class="tick" transform="translate(114.07139620686759 82.87772057323869)"><circle r="14"/><text y="4">04</text></g><g class="tick" transform="translate(43.5713962068676 134.09896879761664)"><circle r="14"/><text y="4">05</text></g>
         <path id="arc" fill="none" stroke="currentColor" stroke-width="2"/>
-        <g id="vector"><path d="M0 0V-109" stroke="currentColor" stroke-width="3"/>
+        <circle class="wave" r="114" fill="none" stroke="var(--teal)" stroke-width="3" opacity="0"/><g id="vector"><path d="M0 0V-109" stroke="currentColor" stroke-width="3"/>
           <circle cy="-114" r="13" fill="currentColor" opacity=".2"/><circle cy="-114" r="7" fill="currentColor"/>
         </g><circle r="4" fill="currentColor"/>
       </svg>
@@ -48,6 +48,7 @@
       <label for="theta">Kutup açısı <output id="degrees"></output></label>
       <input id="theta" type="range" min="0" max="180" value="18">
       <div class="prob"><span id="zero"></span><span id="one"></span></div>
+      <div class="distribution" aria-hidden="true"></div>
       <div class="parts"><button type="button" data-part="research">01 Araştırma</button><button type="button" data-part="kuayz">02 KUAYZ</button><button type="button" data-part="deneyim">03 Deneyim</button><button type="button" data-part="projeler">04 Projeler</button><button type="button" data-part="sertifikalar">05 Eğitim</button></div>
       <button type="button" class="primary" id="measure">Ölç ve bölümü aç ↓</button>
       <a class="link" id="all" href="#research">Tümünü göster</a>

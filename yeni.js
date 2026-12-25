@@ -1,4 +1,4 @@
-﻿const root = document.documentElement
+const root = document.documentElement
 try {
   root.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 } catch {}
@@ -39,6 +39,7 @@ addEventListener('DOMContentLoaded', () => {
     probability = Math.cos(radians / 2) ** 2
     const percent = Math.round(probability * 100)
     get('#degrees').textContent = 'θ = ' + degrees + '°'
+    panel.style.setProperty('--p0', percent + '%')
     get('#zero').textContent = 'P(|0⟩) ' + percent + '%'
     get('#one').textContent = 'P(|1⟩) ' + (100 - percent) + '%'
     get('#chosen').textContent = parts[selected].textContent
@@ -103,11 +104,30 @@ addEventListener('DOMContentLoaded', () => {
       reading.querySelector('output').textContent = 'θ = ' + angle.value + '° · ' +
         (en ? 'Measurement' : 'Ölçüm') + ' → |' + bit + '⟩'
       get('#measure').disabled = false
+      reveal(chapters[selected])
       reading.tabIndex = -1
       reading.focus({preventScroll:true})
       reading.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 430)
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 720)
   }
   prepare()
   navigate()
+})
+
+function reveal(element) {
+  element.classList.remove('arrive')
+  requestAnimationFrame(() => element.classList.add('arrive'))
+}
+
+addEventListener('DOMContentLoaded', () => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      observer.unobserve(entry.target)
+      reveal(entry.target)
+    }
+  }, {rootMargin:'0px 0px -5% 0px'})
+  document.querySelectorAll('.plot polyline').forEach(line => line.setAttribute('pathLength','1'))
+  document.querySelectorAll('.study,.job,.flow,section h2,.dial,.paper figure').forEach(item => observer.observe(item))
 })
