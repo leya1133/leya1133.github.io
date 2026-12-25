@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Driven Quantum Compiler Testing | Layan Bassout</title><meta name="description" content="When Qiskit optimises a circuit, does it preserve the computation?">
+<link rel="canonical" href="https://portfolyo-seven-beta.vercel.app/compiler-en.html"><link rel="alternate" hreflang="tr" href="https://portfolyo-seven-beta.vercel.app/compiler.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://portfolyo-seven-beta.vercel.app/compiler-en.html">
+<meta property="og:title" content="AI-Driven Quantum Compiler Testing | Layan Bassout"><meta property="og:description" content="When Qiskit optimises a circuit, does it preserve the computation?">
+<meta property="og:image" content="https://portfolyo-seven-beta.vercel.app/media/profil.webp">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="portfolio.css"><script src="yeni.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index-en.html">LB<i>.</i></a><nav><a href="index-en.html#research">Research</a><a href="index-en.html#kuayz">KUAYZ</a><a href="index-en.html#deneyim">Experience</a><a href="index-en.html#projeler">Projects</a><a href="index-en.html#sertifikalar">Education</a><a href="index-en.html#iletisim">Contact</a></nav>
+<div class="tools"><a id="language" href="compiler.html" aria-label="Türkçe">TR / <b>EN</b></a>
+<button id="theme" aria-label="Dark theme">◐</button></div></header>
+<main id="main"><article class="paper"><a class="link" href="index-en.html#research">← Research</a><small>Q01 / Experimental study</small><h1>AI-Driven Quantum Compiler Testing</h1><p class="lead">When Qiskit optimises a circuit, does it preserve the computation?</p><b>Qiskit · LLM · MQT QCEC</b><h2>System architecture</h2><ol class="flow"><li>Pass source</li><li>Analysis agent → trigger conditions</li><li>Generator agent → JSON</li><li>Validation → circuit</li><li>Qiskit transpiler</li><li>Equivalence check</li></ol><p>Advisor · Prof. Dr. Mehmet Karaköse</p>
+ <h2>How do we choose test inputs?</h2>
+ <p>Random circuits can miss the gate sequences required for an optimisation. Inspired by WhiteFox, module D uses one LLM agent to extract trigger conditions from source code and a second to propose matching gate sequences. JSON structure and gate parameters are checked before building a Qiskit circuit.</p>
+ <p>Prioritising previously successful seeds with Thompson sampling is a feedback strategy under study. The rates below do not measure its effect.</p>
+ <h2>Archived experiment · C and D</h2>
+ <p>Each module contributed 50 circuits per pass across five passes, for 500 circuits overall. A single circuit can activate multiple injected faults.</p>
+ <figure><figcaption>Detected / activated injected fault trials</figcaption><div class="bar"><b>C</b><meter aria-label="C" min="0" max="655" value="622"></meter><span>622/655 · 94.96%</span></div><div class="bar"><b>D</b><meter aria-label="D" min="0" max="611" value="530"></meter><span>530/611 · 86.74%</span></div></figure>
+ <p>C uses direct generation and D uses two agents. These rates do not estimate detection of real compiler defects. The later D5 study uses a different evaluation.</p>
+ <ul><li>InverseCancellation</li><li>CommutativeCancellation</li><li>Optimize1qGatesDecomposition</li><li>RemoveIdentityEquivalent</li><li>BasisTranslator</li></ul>
+ <h2>Separate verification study</h2>
+ <p>Metamorphic testing compares variants expected to be equivalent. In the target-pass study MQT QCEC found 615 equivalent pairs and 385 equivalent up to global phase. Across all checks, 458 validations were complete and 542 partial. Pass-specific rule coverage in the test oracle remains under development.</p><a class="link" href="seismic-en.html">Quantum Machine Learning for Seismic Event Classification →</a></article></main>
+<footer id="iletisim"><small>06 / Contact</small><h2>Let’s work together.</h2><p>Spring 2027 · Open to long-term work placements</p>
+<a class="link" href="mailto:besudleyyen@gmail.com">besudleyyen@gmail.com ↗</a> <a href="https://www.linkedin.com/in/layan-bassout-6055172a5/">LinkedIn ↗</a> <a href="https://github.com/leya1133">GitHub ↗</a></footer></body></html>

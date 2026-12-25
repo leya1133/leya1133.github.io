@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Driven Quantum Compiler Testing | Layan Bassout</title><meta name="description" content="Qiskit bir devreyi optimize ederken hesaplamanın anlamını koruyor mu?">
+<link rel="canonical" href="https://portfolyo-seven-beta.vercel.app/compiler.html"><link rel="alternate" hreflang="en" href="https://portfolyo-seven-beta.vercel.app/compiler-en.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://portfolyo-seven-beta.vercel.app/compiler.html">
+<meta property="og:title" content="AI-Driven Quantum Compiler Testing | Layan Bassout"><meta property="og:description" content="Qiskit bir devreyi optimize ederken hesaplamanın anlamını koruyor mu?">
+<meta property="og:image" content="https://portfolyo-seven-beta.vercel.app/media/profil.webp">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="portfolio.css"><script src="yeni.js"></script></head>
+<body><a class="skip" href="#main">İçeriğe geç</a>
+<header><a class="brand" href="index.html">LB<i>.</i></a><nav><a href="index.html#research">Araştırma</a><a href="index.html#kuayz">KUAYZ</a><a href="index.html#deneyim">Deneyim</a><a href="index.html#projeler">Projeler</a><a href="index.html#sertifikalar">Eğitim</a><a href="index.html#iletisim">İletişim</a></nav>
+<div class="tools"><a id="language" href="compiler-en.html" aria-label="English"><b>TR</b> / EN</a>
+<button id="theme" aria-label="Koyu tema">◐</button></div></header>
+<main id="main"><article class="paper"><a class="link" href="index.html#research">← Araştırma</a><small>Q01 / Deneysel çalışma</small><h1>AI-Driven Quantum Compiler Testing</h1><p class="lead">Qiskit bir devreyi optimize ederken hesaplamanın anlamını koruyor mu?</p><b>Qiskit · LLM · MQT QCEC</b><h2>Sistem mimarisi</h2><ol class="flow"><li>Pass kaynak kodu</li><li>Analiz ajanı → tetikleme koşulları</li><li>Üretim ajanı → JSON</li><li>Doğrulama → devre</li><li>Qiskit transpiler</li><li>Eşdeğerlik kontrolü</li></ol><p>Danışman · Prof. Dr. Mehmet Karaköse</p>
+ <h2>Test girdisi nasıl seçilir?</h2>
+ <p>Rastgele devreler bir optimizasyonun gerektirdiği kapı dizisini içermeyebilir. WhiteFox yaklaşımından esinlenen D modülünde ilk LLM ajanı kaynak kodundan tetikleme koşullarını çıkarır. İkincisi bu koşullara uygun kapı dizilerini önerir. JSON yapısı ve kapı parametreleri denetlendikten sonra devre Qiskit ile kurulur.</p>
+ <p>Geçmişte başarılı olan test tohumlarına Thompson Sampling ile öncelik verme, araştırılan bir geri bildirim yöntemidir. Aşağıdaki oranlar bu yöntemin etkisini ölçmüyor.</p>
+ <h2>Arşiv deneyi · C ve D</h2>
+ <p>Her modülde geçiş başına 50 devre seçildi. Beş geçişte toplam 500 devre değerlendirildi. Bir devre birden çok yapay hatayı etkinleştirebilir.</p>
+ <figure><figcaption>Yakalanan / etkinleşen yapay hata denemeleri</figcaption><div class="bar"><b>C</b><meter aria-label="C" min="0" max="655" value="622"></meter><span>622/655 · 94,96%</span></div><div class="bar"><b>D</b><meter aria-label="D" min="0" max="611" value="530"></meter><span>530/611 · 86,74%</span></div></figure>
+ <p>C doğrudan üretim, D iki ajanlı üretimdir. Bu oranlar gerçek derleyici hatalarının bulunma olasılığını göstermez. Sonraki D5 çalışması farklı bir değerlendirme kullanır.</p>
+ <ul><li>InverseCancellation</li><li>CommutativeCancellation</li><li>Optimize1qGatesDecomposition</li><li>RemoveIdentityEquivalent</li><li>BasisTranslator</li></ul>
+ <h2>Ayrı doğrulama çalışması</h2>
+ <p>Metamorfik testlerde eşdeğer olması beklenen devre varyantları karşılaştırılır. Hedef geçiş deneyinde MQT QCEC, 615 çifti eşdeğer ve 385 çifti küresel faz farkıyla eşdeğer buldu. Tüm denetimler birlikte ele alındığında 458 tam ve 542 kısmi doğrulama elde edildi. Test oracle’ının geçişe özgü kural kapsamı hâlâ geliştiriliyor.</p><a class="link" href="seismic.html">Quantum Machine Learning for Seismic Event Classification →</a></article></main>
+<footer id="iletisim"><small>06 / İletişim</small><h2>Birlikte çalışalım.</h2><p>Bahar 2027 · Uzun dönem iş yeri eğitimine açığım</p>
+<a class="link" href="mailto:besudleyyen@gmail.com">besudleyyen@gmail.com ↗</a> <a href="https://www.linkedin.com/in/layan-bassout-6055172a5/">LinkedIn ↗</a> <a href="https://github.com/leya1133">GitHub ↗</a></footer></body></html>
