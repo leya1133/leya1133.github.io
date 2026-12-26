@@ -23,17 +23,12 @@ h1,h2,h3,em,summary{font:normal 1em/1.08 var(--serif);letter-spacing:-.04em;marg
 h1{font-size:clamp(56px,7.25vw,98px);margin:20px 0 9px;letter-spacing:-.065em}
 strong{display:block;font-size:clamp(17px,1.8vw,24px);letter-spacing:-.035em;line-height:1.25}
 p,.job,dd{color:var(--muted)}
-.hero p{max-width:560px;margin:19px 0 27px;font-size:17px}
 .hero b{white-space:nowrap;color:var(--ink)}
 .actions{justify-content:start;gap:18px;flex-wrap:wrap}
 .primary,.secondary{padding:12px 17px;border:1px solid var(--accent);border-radius:5px;color:var(--accent)}
 .primary,.primary:hover{background:var(--accent);color:var(--paper)}
-.portrait{display:grid;place-items:center;position:relative;isolation:isolate;background:radial-gradient(var(--line) .8px,transparent 1px) center/15px 15px;aspect-ratio:1.18}
-.portrait svg{width:100%;position:absolute;fill:none;stroke:var(--accent);stroke-width:.85;z-index:-1}
 figure{margin:0}
-.portrait figure{background:var(--wash);padding:11px 11px 0;width:65%;transform:rotate(4deg);box-shadow:0 7px 22px #14275025}
 img{display:block;width:100%;height:auto}
-.portrait figcaption{font-size:10px;color:var(--gold);padding:10px 0}
 section,footer{padding:74px 0 12px}
 h2{font-size:clamp(35px,4.3vw,60px);margin-bottom:35px}
 h2 small{vertical-align:middle;margin-right:14px}
@@ -72,29 +67,22 @@ meter::-webkit-meter-optimum-value{background:var(--accent)}
 .hero{grid-template-columns:62% 34%}
 .actions{gap:12px;font-size:13px}
 .primary,.secondary{padding:10px}
-.portrait figure{width:76%}
-.portrait figcaption{font-size:8px}
 nav{gap:13px;font-size:13px}
 }
 @media(max-width:800px){
 header{flex-wrap:wrap;height:auto;padding:8px 0}
 nav{order:3;width:100%;flex-wrap:wrap;padding:8px 0;gap:8px}
 .hero{padding:32px 0}
-.hero p{font-size:15px}
 .job,.study{grid-template-columns:1fr;gap:22px;padding:28px 0}
 .plot svg{max-width:360px;display:block;margin:auto}
 }
 @media(max-width:650px){
 nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
 .hero{display:block;position:relative}
-.portrait{position:absolute;top:72px;right:0;width:29%}
-.portrait figure{padding:4px}
-.portrait figcaption{display:none}
 h1{font-size:clamp(49px,13vw,69px);max-width:68%;line-height:.94;margin:18px 0}
 h1 i{display:block}
 strong{font-size:19px}
 .open{font-size:10px}
-.hero p{margin:12px 0 17px}
 .actions{display:grid;grid-template-columns:auto auto;text-align:center;gap:12px 6px}
 section,footer{padding-top:46px}
 h2 small{display:block}
@@ -112,21 +100,10 @@ dd{margin-bottom:8px}
 @media(max-width:800px){.explore{margin:0 0 16px}}
 .open,.tech,.explore{color:var(--gold)}
 .open:before{background:var(--gold)}
-.portrait ellipse:nth-child(3n){stroke:var(--gold)}
-.portrait ellipse:nth-child(4n){stroke-dasharray:4 7}
-.hero i{background:linear-gradient(110deg,var(--accent) 25%,var(--gold));background-clip:text;color:transparent;padding-right:.09em}
 @keyframes enter{from{opacity:.3;transform:translateY(14px)}}
-@keyframes orbit{from{transform:rotate(-24deg)}to{transform:rotate(0)}}
-@keyframes trace{from{stroke-dashoffset:105}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:no-preference){
-  .hero h1,.hero strong,.hero p,.actions{animation:enter .55s ease-out backwards}
-  .hero strong{animation-delay:.08s}
-  .hero p{animation-delay:.16s}
   .actions{animation-delay:.22s}
-  .portrait svg{animation:orbit 2.5s ease-out}
-  .portrait ellipse:nth-child(4n){animation:trace 4s linear}
-  .portrait figure,.primary,.secondary,#theme{transition:transform .28s ease,background-color .3s,color .3s}
-  .portrait:hover figure{transform:rotate(-2deg) scale(1.03)}
+  .primary,.secondary,#theme{transition:transform .28s ease,background-color .3s,color .3s}
   .primary:hover,.secondary:hover{transform:translateY(-4px)}
   #theme:hover{transform:rotate(40deg)}
   body{transition:background-color .32s,color .32s}
@@ -134,9 +111,6 @@ dd{margin-bottom:8px}
   .arrive .plot polyline{stroke-dasharray:1;animation:draw 1.2s ease-out backwards}
 }
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media(forced-colors:active){.hero i{color:CanvasText;background:none}}
-.portrait-frame{aspect-ratio:1;overflow:hidden}
-.portrait-frame img{transform:scale(1.65);transform-origin:34% 77%}
 
 #machine{background:radial-gradient(ellipse at 30% 48%,#203e60,#0a1e38 52%,#06142a);color:var(--ink);padding:34px 5% 26px;border:1px solid #967338;text-align:center}
 #machine small,.layers span,.layers b{color:#edc47a}
@@ -184,9 +158,6 @@ main section,footer{scroll-margin-top:68px}
 .assembly:has(a:nth-child(6):is(:hover,:focus-visible)) .stage:nth-of-type(6){filter:brightness(1.4) drop-shadow(0 0 4px #faaf3766)}
 
 
-.portrait figure{border-radius:50%;padding:5px;background:var(--paper);border:1px solid var(--gold);transform:none}
-.portrait-frame{border-radius:50%}
-.portrait figcaption{display:none}
 .layers strong{font:inherit}
 .layers span{white-space:nowrap}
 .signal{opacity:0;pointer-events:none}
@@ -237,7 +208,6 @@ main section,footer{scroll-margin-top:68px}
 section h2 small,footer small{text-transform:none}
 @media(max-width:980px){.layers strong{font-size:clamp(16px,2.5vw,24px)}}
 .sphere{overflow:clip;overflow-clip-margin:16px}
-.portrait{overflow:clip;overflow-clip-margin:12px}
 .kuayz-gallery img[src$="kuayz-atolye.webp"]{object-position:72% center}
 .course .photos{grid-column:2;justify-content:start;padding:8px}
 .course .sphere{max-width:130px}
@@ -275,17 +245,7 @@ body:has(main section:target) footer>.pager{display:none}
 .home nav{font:13px monospace}
 .home main{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);column-gap:2%;align-items:center}
 .home .hero{display:block;position:relative;grid-area:1/1;padding:36px 0 48px 3%}
-.home h1{font-size:clamp(76px,8.4vw,126px);line-height:.83;margin:38px 0 32px}
-.home h1 i{display:block;font-weight:normal;letter-spacing:-.07em;padding-bottom:.1em;background-image:linear-gradient(115deg,#ac7224,#ffe6a2 34%,#d59a39 68%,#ffe59a)}
-.home .portrait{position:absolute;inset:14% 0 auto auto;width:31%;background:none;transform:rotate(-12deg)}
-.home .portrait figure{transform:rotate(12deg);width:64%}
-.home .portrait svg{stroke-width:1.3}
 .home .open{font-size:11px;letter-spacing:.05em}
-.home .intro>strong{max-width:22em;font-size:clamp(20px,1.8vw,28px);font-weight:500;line-height:1.2}
-.home .intro p{max-width:46ch;font-size:16px;line-height:1.65}
-.home .actions{font-size:13px;gap:14px}
-.home .actions a{border-radius:40px}
-.home .actions .primary,.home .actions .secondary{padding:12px 15px}
 .home .explore{grid-area:2/1;margin:0;padding:16px 0 16px 3%;font:13px monospace}
 #machine{grid-area:1/2;min-width:0;position:relative;padding:24px 0;border:0;background:none;isolation:isolate}
 #machine:before{content:'';position:absolute;inset:2% 7% 2% -6%;z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse closest-side at 38% 51%,transparent 0 16%,#dcbd761e 16.1% 16.35%,transparent 16.5% 20%),radial-gradient(ellipse closest-side at 38% 51%,#25548377,transparent);transform:rotate(24deg);mask-image:radial-gradient(ellipse closest-side,black 75%,transparent)}
@@ -326,9 +286,6 @@ body:has(main section:target) footer>.pager{display:none}
 @media(max-width:1050px){
  .home main{display:block}
  .home .hero{max-width:680px;margin:auto;padding:40px 0 22px}
- .home h1{font-size:clamp(75px,13vw,110px)}
- .home .portrait{right:4%;top:13%}
- .home .intro p{max-width:60ch}
  .home .explore{margin:auto;padding:14px 0}
  #machine{max-width:630px;margin:auto}
  .layers a{height:clamp(51px,13vw,96px)}
@@ -341,12 +298,6 @@ body:has(main section:target) footer>.pager{display:none}
  .home header nav{display:none}
  .home .open{font-size:10px}
  .home .hero{padding-top:26px}
- .home h1{font-size:clamp(60px,16vw,102px);margin:24px 0 20px}
- .home .intro p{font-size:15px}
- .home .portrait{top:14%;right:0;width:38%}
- .home .portrait figure{width:73%}
- .home .actions{gap:10px 6px;font-size:12px}
- .home .actions .primary,.home .actions .secondary{padding:11px 6px}
  .instrument{padding:0;gap:8px}
  .instrument small,.layers span{font-size:10px}
  .layers a{padding-left:64%}
@@ -360,3 +311,25 @@ body:has(main section:target) footer>.pager{display:none}
 }
 #machine{overflow:clip;overflow-clip-margin:5px}
 .home .hero{overflow:clip;overflow-clip-margin:8px}
+
+/* Personal introduction */
+.identity{display:grid;grid-template-columns:34% 1fr;gap:6%;align-items:center}
+.portrait{aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.portrait img{transform:scale(1.5);transform-origin:39% 87%}
+.identity h1{font:normal clamp(62px,5.9vw,92px)/.95 var(--serif);letter-spacing:-.055em;max-width:none;margin:0;color:var(--ink)}
+.identity p{font-size:clamp(16px,1.32vw,21px);line-height:1.35;margin:16px 0 0;max-width:25ch;color:var(--accent)}
+.intro{margin:30px 0 22px;max-width:54ch}
+.intro p{font:normal clamp(18px,1.45vw,22px)/1.48 var(--serif);margin:0 0 14px;color:var(--ink)}
+.placement{font-size:14px;line-height:1.6;margin:0 0 24px}
+.placement b{display:inline-block;font-weight:500;color:var(--accent)}
+.home .actions{display:flex;align-items:center;justify-content:flex-start;gap:12px 18px;flex-wrap:wrap;font-size:13px}
+.home .actions a:not(.primary){padding-block:8px;border-bottom:1px solid var(--line)}
+.home .actions .primary{border-radius:3px;padding:12px 16px}
+@media(max-width:650px){
+ .identity h1{font-size:clamp(41px,12.8vw,70px)}
+ .identity p{font-size:clamp(13px,3.5vw,17px);margin-top:10px}
+ .intro{margin:22px 0 16px}
+ .intro p{font-size:18px}
+ .home .actions{display:grid;grid-template-columns:1.35fr 1fr;gap:8px 12px}
+ .home .actions .primary{padding:11px 4px}
+}

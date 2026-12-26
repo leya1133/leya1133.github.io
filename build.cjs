@@ -107,11 +107,18 @@ for(const en of [false,true]){
  const desc=t('Fırat Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim. Yapay zekâ sistemleri geliştiriyor, kuantum yazılımının güvenilirliğini araştırıyorum.','I’m a final-year Software Engineering student at Fırat University. I build AI systems and research quantum software reliability.')
  const labels=t('Problem|Katkım|Teknik yaklaşım|Mühendislik zorluğu|Durum|Yetkinlikler','Problem|My contribution|Approach|Engineering challenge|Status|Skills').split('|')
  page('index','Layan Bassout | AI Engineer &amp; Quantum Computing Researcher',desc,`
- <div class="hero"><div class="intro">
- <small class="open">${availability}</small><h1>Layan <i>Bassout</i></h1><strong>AI Engineer &amp; Quantum Computing Researcher</strong>
- <p>${desc} <b>${t('GNO 3,35/4,00','GPA 3.35/4.00')}</b></p>
- <div class="actions"><a class="primary" href="#research">${t('Araştırmalarımı incele','Explore research')} ↓</a><a class="secondary" download href="Layan_CV_2026.pdf">${t("CV’yi indir","Download CV")} ↓</a><a href="${github}">GitHub ↗</a><a href="${linkedin}">LinkedIn ↗</a></div></div>
- <div class="portrait"><svg viewBox="0 0 420 360" aria-hidden="true">${Array.from({length:12},(_,i)=>`<ellipse cx="210" cy="180" rx="206" ry="119" transform="rotate(${-42+i*6} 210 180)"/>`).join('')}</svg><figure><div class="portrait-frame"><img src="media/layan-portrait.jpg" width="1200" height="1600" alt="Layan Bassout" fetchpriority="high"></div><figcaption>Fig. 01 <span>Fırat ${t('Üniversitesi','University')} · TR</span></figcaption></figure></div></div>
+<div class="hero">
+   <div class="identity">
+     <div class="portrait"><img src="media/layan-portrait.jpg" width="1200" height="1600" alt="Layan Bassout" fetchpriority="high"></div>
+     <div><h1>Layan<br>Bassout</h1><p>AI Engineer &amp; Quantum Computing Researcher</p></div>
+   </div>
+   <div class="intro">
+     <p>${t('Fırat Üniversitesi’nde yazılım mühendisliği son sınıf öğrencisiyim. Tahweel’de Arapça ve İngilizce konuşan bir finans asistanı üzerinde çalıştım.','I’m a final-year software engineering student at Fırat University. At Tahweel, I worked on a financial assistant that speaks Arabic and English.')}</p>
+     <p>${t('Şimdi kuantum derleyicilerini test ediyorum. Qiskit bir devreyi sadeleştirdiğinde hâlâ aynı hesabı yaptığını nasıl anlayabiliriz?','I now test quantum compilers. When Qiskit simplifies a circuit, how can we tell whether it still performs the same computation?')}</p>
+   </div>
+   <p class="placement">${t('2027 baharında uzun dönem iş yeri eğitimi arıyorum.','I’m looking for a long-term placement for spring 2027.')} <b>${t('GNO 3,35/4,00','GPA 3.35/4.00')}</b></p>
+   <div class="actions"><a class="primary" href="#research">${t('Araştırmalarımı incele','Explore research')} →</a><a download href="Layan_CV_2026.pdf">${t("CV’yi indir","Download CV")} ↓</a><a href="${github}">GitHub ↗</a><a href="${linkedin}">LinkedIn ↗</a></div>
+ </div>
  <a class="explore" href="#machine">${t("Kuantum bilgisayarla ke\u015ffet","Explore the quantum computer")} ↓</a>
  ${require('./machine.cjs')(t,nav)}
  <script defer src="cryostat.js"></script>
