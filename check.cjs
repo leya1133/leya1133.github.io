@@ -26,6 +26,11 @@ async function check() {
             assert.deepEqual(fs.readFileSync(await download.path()), fs.readFileSync('Layan_CV_2026.pdf'))
           }
         }
+        if(file.startsWith('index')){
+          const sizes=await page.locator('main .print img,main .portrait').evaluateAll(nodes=>
+            [...new Set(nodes.map(el=>el.offsetWidth+'x'+el.offsetHeight))])
+          assert.equal(sizes.length,1,file+' '+width+' '+sizes.join(','))
+        }
         const theme = page.locator('#theme')
         const before = await theme.getAttribute('aria-pressed')
         await theme.click()

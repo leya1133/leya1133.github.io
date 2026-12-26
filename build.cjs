@@ -110,7 +110,7 @@ for(const en of [false,true]){
 <div class="hero">
    <div class="identity">
      <div class="portrait"><img src="media/layan-portrait.jpg" width="1200" height="1600" alt="Layan Bassout" fetchpriority="high"></div>
-     <div><h1>Layan<br>Bassout</h1><p>AI Engineer &amp; Quantum Computing Researcher</p></div>
+     <div><h1>Layan <br>Bassout</h1><p>AI Engineer &amp; Quantum Computing Researcher</p></div>
    </div>
    <div class="intro">
      <p>${t('Fırat Üniversitesi’nde yazılım mühendisliği son sınıf öğrencisiyim. Tahweel’de Arapça ve İngilizce konuşan bir finans asistanı üzerinde çalıştım.','I’m a final-year software engineering student at Fırat University. At Tahweel, I worked on a financial assistant that speaks Arabic and English.')}</p>
