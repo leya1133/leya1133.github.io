@@ -238,3 +238,4 @@ section h2 small,footer small{text-transform:none}
 @media(max-width:980px){.layers strong{font-size:clamp(16px,2.5vw,24px)}}
 .sphere{overflow:clip;overflow-clip-margin:16px}
 .portrait{overflow:clip;overflow-clip-margin:12px}
+.kuayz-gallery img[src$="kuayz-atolye.webp"]{object-position:72% center}
