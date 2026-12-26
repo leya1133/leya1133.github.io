@@ -107,8 +107,7 @@ dd{margin-bottom:8px}
   .primary:hover,.secondary:hover{transform:translateY(-4px)}
   #theme:hover{transform:rotate(40deg)}
   body{transition:background-color .32s,color .32s}
-  .arrive,details[open]>:not(summary){animation:enter .55s ease-out}
-  .arrive .plot polyline{stroke-dasharray:1;animation:draw 1.2s ease-out backwards}
+  details[open]>:not(summary){animation:enter .55s ease-out}
 }
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
@@ -141,7 +140,6 @@ main section,footer{scroll-margin-top:68px}
   .assembly.arrive .stage{animation:assemble .65s ease-out backwards;animation-delay:var(--delay)}
   .layers a:hover b{transform:translate(3px,-3px)}
   .layers b{transition:transform .25s}
-  main section:target,footer:target{animation:enter .4s ease-out}
 }
 @keyframes assemble{from{opacity:.15;translate:0 -23px}}
 .stage:nth-of-type(1){--delay:0ms}
@@ -161,16 +159,6 @@ main section,footer{scroll-margin-top:68px}
 .layers strong{font:inherit}
 .layers span{white-space:nowrap}
 .signal{opacity:0;pointer-events:none}
-.photos,.kuayz-gallery{display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 10px}
-.sphere{display:block;position:relative;aspect-ratio:1;flex:1;min-width:0;max-width:210px;border-radius:50%;border:1px solid var(--gold);padding:5px;background:var(--paper)}
-.sphere img{height:100%;border-radius:50%;object-fit:cover;background:var(--wash)}
-.sphere::before,.sphere::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.sphere::before{inset:21% -10%;border:1px solid var(--gold);transform:rotate(-32deg);clip-path:inset(0 0 0 0);opacity:.75;mask-image:linear-gradient(transparent 28%,black 54%)}
-.sphere::after{inset:-6%;border:1px solid #d9af584d;background:radial-gradient(circle at 50% 2%,var(--gold) 3px,transparent 4px)}
-.sphere:hover,.sphere:focus-visible{box-shadow:0 0 24px #d9ac513d}
-.sphere[href*="sertifika"] img,.sphere[href*="logo"] img,.sphere[href*="puan"] img,.sphere[href*="tubitak"] img,.sphere[href*="tahweel"] img{object-fit:contain}
-.kuayz-gallery .sphere{max-width:330px}
-.kuayz-gallery{gap:6%;padding-bottom:26px}
 .event,.project:has(.photos){display:grid;grid-template-columns:56% 40%;gap:4%;align-items:center;border-top:1px solid var(--line);padding-block:16px}
 .project:has(.photos) details{border:0}
 .event h4{font:normal clamp(23px,2.4vw,34px)/1.2 var(--serif);margin:12px 0}
@@ -191,26 +179,16 @@ main section,footer{scroll-margin-top:68px}
  .assembly.arrive .signal{animation:transmit 2.5s linear var(--delay) infinite}
  .assembly.arrive .stage{animation:assemble .65s ease-out var(--delay) backwards,energize 4.8s ease-in-out calc(var(--delay) * 10) infinite}
  .assembly:hover .stage,.assembly:focus-within .stage{animation:none}
- .sphere::after{animation:revolve 12s linear infinite}
- .sphere:nth-child(even)::after{animation-direction:reverse}
- .sphere:hover::after{animation-duration:3s}
- .sphere img{transition:transform .3s}
- .sphere:hover img{transform:scale(1.04)}
  #viewer[open]{animation:enter .25s ease-out}
  .layers a:is(:hover,:focus-visible)::after{animation:transfer .9s ease-out infinite}
 }
 @keyframes transfer{to{left:51%;opacity:0}}
 @keyframes transmit{0%,100%{opacity:0}20%,70%{opacity:.95}to{stroke-dashoffset:-602}}
 @keyframes energize{0%,28%,100%{filter:none}12%{filter:brightness(1.45) drop-shadow(0 0 5px #edbf5277)}}
-@keyframes revolve{to{transform:rotate(360deg)}}
 
-.sphere:is([href*="sertifika"],[href*="logo"],[href*="puan"],[href*="tubitak"]) img{filter:sepia(.8) brightness(.84)}
 section h2 small,footer small{text-transform:none}
 @media(max-width:980px){.layers strong{font-size:clamp(16px,2.5vw,24px)}}
-.sphere{overflow:clip;overflow-clip-margin:16px}
-.kuayz-gallery img[src$="kuayz-atolye.webp"]{object-position:72% center}
 .course .photos{grid-column:2;justify-content:start;padding:8px}
-.course .sphere{max-width:130px}
 @media(max-width:650px){.course .photos{grid-column:1;justify-content:center}}
 
 .pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:36px;padding:16px 0;border-block:1px solid var(--line)}
@@ -221,7 +199,6 @@ body:has(main section:target) footer>.pager{display:none}
 .pager a{display:grid;gap:4px;margin:0;font-size:clamp(13px,1.8vw,18px);font-weight:600}
 .pager span{font:clamp(11px,1.3vw,13px) monospace;color:var(--muted)}
 .pager a:last-child{text-align:right}
-.pager .hub{width:46px;height:46px;place-items:center;border-radius:50%;border:1px solid var(--gold);font:14px monospace;background:var(--wash)}
 .pager a:hover{color:var(--gold);text-decoration:none}
 .pager .hub:hover{background:var(--gold);color:var(--paper)}
 @media(max-width:450px){
@@ -230,12 +207,10 @@ body:has(main section:target) footer>.pager{display:none}
  .pager a{font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference){
- :target:has(>.pager){animation:chapter-in .42s ease-out}
  .pager a{transition:transform .2s}
  .pager a[data-step="1"]:hover{transform:translateX(4px)}
  .pager a[data-step="-1"]:hover{transform:translateX(-4px)}
 }
-@keyframes chapter-in{from{opacity:.35;transform:translateX(var(--slide,14px))}}
 
 /* The instrument stays beside the open chapter on wide screens. */
 .home{width:min(1380px,92%);--paper:#071831;--wash:#102845;--ink:#ffe3a4;--muted:#dfca9f;--line:#b3985c55}
@@ -333,3 +308,60 @@ body:has(main section:target) footer>.pager{display:none}
  .home .actions{display:grid;grid-template-columns:1.35fr 1fr;gap:8px 12px}
  .home .actions .primary{padding:11px 4px}
 }
+
+/* Photographs retain their original aspect ratios. */
+.photos,.kuayz-gallery{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-width:0}
+.print{display:block;flex:1 1 0;min-width:0;position:relative;cursor:zoom-in}
+.print img{width:100%;height:auto;max-height:320px;object-fit:contain;object-position:left center}
+.print:only-child img{max-width:410px}
+.print[href*="logo"] img{max-width:200px;max-height:92px}
+.course .print{max-width:210px}
+.course .photos{padding:0}
+.kuayz-gallery{align-items:start;gap:clamp(16px,3vw,42px);padding-bottom:38px}
+.kuayz-gallery .print:last-child{margin-top:6%}
+.kuayz-gallery .print img{max-height:none}
+.kuayz-gallery span{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
+.print:after{content:'↗';position:absolute;right:0;top:0;background:var(--paper);color:var(--accent);padding:3px 10px;font-size:18px;opacity:0}
+.print:is(:focus-visible,:hover):after{opacity:1}
+.home section h2,.home footer h2{letter-spacing:-.05em}
+.home section h2 small{display:block;margin:0 0 12px;text-transform:uppercase;font:13px monospace;letter-spacing:.14em}
+.home .plot{background:transparent;text-align:left;padding:0}
+.plot svg{display:block}
+.plot small{font-size:11px;letter-spacing:.03em}
+.pager .hub{align-content:center;text-align:center;min-width:40px;min-height:40px;color:var(--accent);font:14px monospace;border-bottom:1px solid var(--gold)}
+.pager .hub:hover{color:var(--ink);background:none;border-color:currentColor}
+.project:has(.photos),.event{padding-block:26px}
+@media(max-width:800px){
+ .kuayz-gallery{display:grid;gap:26px}
+ .kuayz-gallery .print:last-child{margin:0}
+ .photos{margin:12px 0}
+ .print img{max-height:245px}
+ .course .print{max-width:160px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .identity.arrive,.intro.arrive,.paper .arrive:not(.flow),
+ .arrive:is(.events-title,.event,.course,.project),footer.arrive>h2{
+   animation:rise .58s cubic-bezier(.2,.75,.25,1) backwards
+ }
+ .intro.arrive{animation-delay:.13s}
+ section h2.arrive{animation:headline .64s cubic-bezier(.22,.75,.22,1) backwards}
+ .arrive:is(.study,.job)>div:first-child{animation:rise .62s .09s ease-out backwards}
+ .arrive:is(.study,.job,.event,.project,.course){position:relative;border-top-color:transparent}
+ .arrive:is(.study,.job,.event,.project,.course):before{
+   content:'';position:absolute;top:0;left:0;right:0;height:1px;
+   background:var(--line);transform-origin:left;animation:rule .74s ease-out backwards
+ }
+ .print.arrive img{animation:unfold .85s .08s cubic-bezier(.19,.8,.3,1) backwards}
+ .print.arrive:nth-child(even) img{animation-delay:.21s}
+ .print.arrive span{animation:rise .48s .29s backwards}
+ .print:after{transition:opacity .25s}
+ .arrive .plot :is(polyline,path){stroke-dasharray:1;animation:draw 1.35s .12s ease-out backwards}
+ .arrive .plot :is(rect,circle,text,small){animation:enter .5s .25s backwards}
+ .flow.arrive li{animation:rise .48s calc(var(--order)*90ms) backwards}
+ .pager:first-child{animation:enter .35s ease-out}
+}
+@keyframes rise{from{opacity:.12;translate:0 24px}}
+@keyframes headline{from{opacity:.2;translate:var(--slide,14px) 16px;clip-path:inset(0 0 75% 0)}to{clip-path:inset(0 -2px -10px 0)}}
+@keyframes rule{from{transform:scaleX(0)}}
+@keyframes unfold{from{clip-path:inset(0 100% 0 0);translate:0 12px}to{clip-path:inset(0)}}
+#kuayz .job{display:block}

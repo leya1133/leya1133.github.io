@@ -76,7 +76,7 @@ async function check() {
       await page.click('#all a:last-child')
       assert.equal(await page.locator('main section:visible').count(),5)
       assert.equal(await page.locator('.layers span').count(),6)
-      await page.locator('.kuayz-gallery .sphere').first().click()
+      await page.locator('.kuayz-gallery .print').first().click()
       await page.locator('#viewer img').evaluate(img => img.decode())
       await page.keyboard.press('Escape')
       assert.equal(await page.locator('dialog:visible').count(),0)

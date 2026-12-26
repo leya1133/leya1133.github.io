@@ -1,4 +1,4 @@
-const root = document.documentElement
+﻿const root = document.documentElement
 try {
   root.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 } catch {}
@@ -15,29 +15,28 @@ addEventListener('DOMContentLoaded', () => {
   language.onclick = () => { language.hash = location.hash }
 })
 
-function reveal(element) {
-  element.classList.remove('arrive')
-  requestAnimationFrame(() => element.classList.add('arrive'))
-}
-
+// Restart the entrance when an item returns to the viewport.
 addEventListener('DOMContentLoaded', () => {
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (!('IntersectionObserver' in window)) return
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      observer.unobserve(entry.target)
-      reveal(entry.target)
+    for (const {target,isIntersecting} of entries) {
+      target.classList.toggle('arrive',isIntersecting)
     }
-  }, {rootMargin:'0px 0px -5% 0px'})
-  document.querySelectorAll('.plot polyline').forEach(line => line.setAttribute('pathLength','1'))
-  document.querySelectorAll('.study,.job,.flow,section h2,.assembly,.paper figure').forEach(item => observer.observe(item))
+  }, {rootMargin:'0px 0px -4% 0px'})
+  document.querySelectorAll('.plot polyline,.plot path').forEach(line => line.setAttribute('pathLength','1'))
+  const selectors = [
+    '.identity','.intro','.assembly','section h2','.study','.job','.event','.project','.events-title',
+    '.course','.print','.paper h1','.paper h2','.paper p','.flow','.paper figure','footer'
+  ]
+  for (const element of document.querySelectorAll(selectors.join(','))) observer.observe(element)
+  document.querySelectorAll('.flow li').forEach((item,index) => item.style.setProperty('--order',index))
 })
 
 addEventListener('DOMContentLoaded', () => {
   const viewer = document.querySelector('#viewer')
   if (!viewer?.showModal) return
   const photo = viewer.querySelector('img')
-  for (const link of document.querySelectorAll('.sphere')) {
+  for (const link of document.querySelectorAll('.print')) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return
       event.preventDefault()

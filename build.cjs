@@ -8,7 +8,7 @@ for(const en of [false,true]){
  const file=(id,english=en)=>id+(english?'-en':'')+'.html'
  const home=file('index')
  const repo=name=>name?`<a class="link" href="${github}/${name}">GitHub ↗</a>`:''
- const gallery=(names,alt)=>`<div class="photos">${names.map((n,i)=>`<a class="sphere" href="media/${n}.webp"><img loading="lazy" src="media/${n}.webp" alt="${alt} · ${i+1}"></a>`).join('')}</div>`
+ const gallery=(names,alt)=>`<div class="photos">${names.map((n,i)=>`<a class="print" href="media/${n}.webp"><img loading="lazy" src="media/${n}.webp" alt="${alt} · ${i+1}"></a>`).join('')}</div>`
  const nav={research:t('Araştırma','Research'),kuayz:'KUAYZ',deneyim:t('Deneyim','Experience'),projeler:t('Projeler','Projects'),sertifikalar:t('Eğitim','Education'),iletisim:t('İletişim','Contact')}
  const chapters=Object.keys(nav)
  function pager(id){
@@ -123,11 +123,11 @@ for(const en of [false,true]){
  ${require('./machine.cjs')(t,nav)}
  <script defer src="cryostat.js"></script>
  ${section('research','01',t('Kuantum araştırmaları','Quantum research'),research)}
- ${section('kuayz','02',t('KUAYZ · Kuantum Yapay Zekâ Topluluğu','KUAYZ · Quantum AI Club'),`<article class="job"><div><small>Core Team · ${t('Fırat Üniversitesi','Fırat University')}</small><h3>2, 4 &amp; 7 ${t('Aralık','December')} 2026</h3><p>${t('Prof. Dr. Mehmet Karaköse danışmanlığında ilk kuantum eğitim serisinin organizasyonunda yer aldım. 150’den fazla katılımcıyla kuantum hesaplamayı, kuantum bilgisayarları ve yazılım ekosistemini ele aldık.','I helped organise our first quantum training series under the guidance of Prof. Dr. Mehmet Karaköse. More than 150 participants joined sessions on quantum computing, quantum computers and the software ecosystem.')}</p></div>${gallery(['kuayz-sertifika'],t('KUAYZ belgesi','KUAYZ certificate'))}</article>
+ ${section('kuayz','02',t('KUAYZ · Kuantum Yapay Zekâ Topluluğu','KUAYZ · Quantum AI Club'),`<article class="job"><div><small>Core Team · ${t('Fırat Üniversitesi','Fırat University')}</small><h3>2, 4 &amp; 7 ${t('Aralık','December')} 2026</h3><p>${t('Prof. Dr. Mehmet Karaköse danışmanlığında ilk kuantum eğitim serisinin organizasyonunda yer aldım. 150’den fazla katılımcıyla kuantum hesaplamayı, kuantum bilgisayarları ve yazılım ekosistemini ele aldık.','I helped organise our first quantum training series under the guidance of Prof. Dr. Mehmet Karaköse. More than 150 participants joined sessions on quantum computing, quantum computers and the software ecosystem.')}</p><a class="link" href="media/kuayz-sertifika.webp">${t('KUAYZ belgesi','KUAYZ certificate')} &#8599;</a></div></article>
 <div class="kuayz-gallery">
 ${[['sinif',880,561,t('KUAYZ kuantum eğitimi · Sınıf fotoğrafı','KUAYZ quantum training · Classroom group photo')],
    ['atolye',962,506,t('KUAYZ · Millî Teknoloji Atölyesi’nde grup fotoğrafı','KUAYZ · Group photo at the National Technology Workshop')]]
-.map(([id,w,h,alt])=>`<a class="sphere" href="media/kuayz-${id}.webp"><img loading="lazy" width="${w}" height="${h}" src="media/kuayz-${id}.webp" alt="${alt}"></a>`).join('')}
+.map(([id,w,h,alt])=>`<a class="print" href="media/kuayz-${id}.webp"><img loading="lazy" width="${w}" height="${h}" src="media/kuayz-${id}.webp" alt="${alt}"><span>${alt}</span></a>`).join('')}
 </div>`)}
  ${section('deneyim','03',nav.deneyim,jobs.map(([company,role,date,photos,copy])=>`<article class="job"><div><small>${date} · ${role}</small><h3>${company==='Prodrom'?'<a href="https://www.prodrom.com/">Prodrom ↗</a>':company}</h3><div>${copy}</div></div>${gallery(photos,company)}</article>`).join(''))}
  ${section('projeler','04',nav.projeler,projects.map(([name,tech,git,images,rows])=>`<div class="project"><details><summary>${name}</summary><p class="tech">${tech}</p><dl>${rows.split('|').map((v,i)=>`<dt>${labels[i]}</dt><dd>${v}</dd>`).join('')}</dl>${repo(git)}</details>${images.length?gallery(images,name):''}</div>`).join('')+`<details><summary>${t('Proje arşivi','Project archive')}</summary><p>${t('Kütüphane yönetimi','Library management')} · Java ${repo('java-library-system')}</p><p>${t('Okul giriş sistemi','School entrance')} · PHP / SQL ${repo('school-entrance-system')}</p><p>${t('Elektrikli araç şarj yönetimi','EV charging')} · React</p><p>${t('Akıllı erişim','Smart access')} · Java</p></details>`)}
