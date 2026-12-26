@@ -82,6 +82,33 @@ async function check() {
       assert.equal(await page.locator('dialog:visible').count(),0)
       console.log('Layers',width,'OK')
     }
+﻿    for(const [file,width] of [['index.html',320],['index-en.html',1440]]) {
+      await page.setViewportSize({width,height:800})
+      await page.goto(pathToFileURL(file).href)
+      assert.equal(await page.locator('.angle-panel').count(),6)
+      let total=0
+      for(const id of ['research','kuayz','deneyim','projeler','sertifikalar','iletisim']){
+        await page.evaluate(key=>{location.hash=key},id)
+        const panel=page.locator('#'+id+' .angle-panel')
+        await panel.waitFor({state:'visible'})
+        const size=1+Number(await panel.locator('input').getAttribute('max'))
+        const titles=new Set()
+        for(let i=0;i<size;i++){
+          const title=await panel.locator('.preview').textContent()
+          titles.add(title)
+          await panel.locator('.measure').evaluate(button=>button.click())
+          const modal=page.locator('.discovery[open]')
+          assert.ok((await modal.locator('.result-bar').textContent()).includes(title))
+          const overflow=await modal.evaluate(el=>Math.max(el.scrollWidth-el.clientWidth,document.documentElement.scrollWidth-innerWidth))
+          assert.ok(overflow<2,file+' '+id+' '+title+' '+overflow)
+          await modal.evaluate(el=>el.close())
+          await panel.locator('.advance').evaluate(button=>button.click())
+        }
+        assert.equal(titles.size,size,id)
+        total+=size
+      }
+      console.log(file,total,'angles OK')
+    }
     assert.deepEqual(errors, [])
   } finally {
     await browser.close()

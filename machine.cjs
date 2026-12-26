@@ -47,7 +47,7 @@ function cryostat(){
   </g></svg>`
 }
 module.exports = (t,nav) => `<div id="machine">
-  <div class="instrument"><small>${t('Kuantum bilgisayar','Quantum computer')} · 06 Q</small>
+  <div class="instrument"><small>${t('Bölüm seç · Açıyla keşfet','Pick a chapter · Explore by angle')}</small>
   <button hidden id="motion" aria-label="${t('Hareketi duraklat','Pause motion')}">Ⅱ</button></div>
   <h2>${t('Bir kübit seç','Choose a qubit')}</h2>
   <div class="assembly">

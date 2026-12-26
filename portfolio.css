@@ -290,7 +290,7 @@ body:has(main section:target) footer>.pager{display:none}
 /* Personal introduction */
 .identity{display:grid;grid-template-columns:34% 1fr;gap:6%;align-items:center}
 .portrait{aspect-ratio:4/5;overflow:hidden;border-radius:3px}
-.portrait img{transform:scale(1.5);transform-origin:39% 87%}
+.portrait img{transform:scale(1.72);transform-origin:36% 62%}
 .identity h1{font:normal clamp(62px,5.9vw,92px)/.95 var(--serif);letter-spacing:-.055em;max-width:none;margin:0;color:var(--ink)}
 .identity p{font-size:clamp(16px,1.32vw,21px);line-height:1.35;margin:16px 0 0;max-width:25ch;color:var(--accent)}
 .intro{margin:30px 0 22px;max-width:54ch}
@@ -365,3 +365,49 @@ body:has(main section:target) footer>.pager{display:none}
 @keyframes rule{from{transform:scaleX(0)}}
 @keyframes unfold{from{clip-path:inset(0 100% 0 0);translate:0 12px}to{clip-path:inset(0)}}
 #kuayz .job{display:block}
+
+/* The reading list stays available without using the dial. */
+.angle-panel,:target>.try-angle{display:none}
+.try-angle{display:inline-block;margin:0 0 22px;color:var(--gold);font-size:14px}
+:target>.angle-panel{display:grid;grid-template-columns:minmax(140px,220px) 1fr;align-items:center;gap:8px 6%;margin:18px 0 32px;padding:20px 5%;border-block:1px solid var(--line);background:linear-gradient(115deg,#15396580,transparent);max-width:780px}
+.angle-panel p{grid-column:1/-1;margin:4px 0;font-size:14px}
+.compass svg{display:block;width:100%;touch-action:none;user-select:none;cursor:grab;color:var(--accent)}
+.compass svg:active{cursor:grabbing}
+.needle{transform-origin:114px 112px}
+.stops{fill:#071831;stroke:currentColor;stroke-width:1.6}
+.tuner label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--muted);font-size:14px}
+.tuner output{font:20px monospace;color:var(--gold)}
+.tuner input{width:100%;margin:0;height:36px;accent-color:var(--accent);cursor:pointer}
+.preview{font:clamp(20px,2vw,30px)/1.15 var(--serif);min-height:2.3em;margin-bottom:14px}
+.tune-actions{display:flex;gap:10px}
+.tune-actions button,.again{width:auto;border-radius:4px;font:600 14px 'Segoe UI',sans-serif;padding:0 15px;height:42px}
+.measure{background:var(--accent);color:var(--paper)}
+.advance{min-width:42px}
+.discovery{background:var(--paper);color:var(--ink);border:1px solid var(--line);width:min(740px,92vw);max-height:88dvh;padding:0 24px 24px;overscroll-behavior:contain}
+.discovery::backdrop{background:#010b19dc}
+.result-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;background:var(--paper);position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+.result-bar button{flex:none}
+.result{padding:18px 0}
+.result>:is(.job,.study,.event,.course,.project,details){display:block;border:none;padding:0;animation:none}
+.result .photos,.result .plot{margin-top:16px}
+.result .plot svg{max-height:145px}
+.result .print{max-width:none;margin:0}
+.result>a img{max-height:60dvh;object-fit:contain}
+.result>a:not(.print){display:block;font-size:22px;text-decoration:underline}
+body:has(.discovery[open]){overflow:hidden}
+@media(max-width:650px){
+ :target>.angle-panel{grid-template-columns:37% 1fr;gap:14px 4%;padding:16px 0;margin-bottom:20px}
+ .preview{font-size:18px}
+ .tuner label,.angle-panel p{font-size:13px}
+ .tuner output{font-size:16px}
+ .tune-actions{gap:6px}
+ .tune-actions button{padding-inline:8px;font-size:13px}
+ .discovery{padding-inline:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .needle{transition:transform .32s cubic-bezier(.21,.84,.29,1.12)}
+ :target>.angle-panel{animation:rise .5s ease-out}
+ .discovery[open]{animation:resolve-state .36s ease-out}
+ .discovery[open] .result{animation:rise .48s .08s backwards}
+}
+@keyframes resolve-state{from{opacity:.15;transform:translateY(18px) scale(.96)}}
