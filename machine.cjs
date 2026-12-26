@@ -47,13 +47,14 @@ function cryostat(){
   </g></svg>`
 }
 module.exports = (t,nav) => `<div id="machine">
-  <small>${t('Kuantum bilgisayar','Quantum computer')} / 01 — 06</small>
+  <div class="instrument"><small>${t('Kuantum bilgisayar','Quantum computer')} · 06 Q</small>
+  <button hidden id="motion" aria-label="${t('Hareketi duraklat','Pause motion')}">Ⅱ</button></div>
   <h2>${t('Bir kübit seç','Choose a qubit')}</h2>
   <div class="assembly">
     ${cryostat()}
     <div class="layers">${Object.entries(nav).map(([id,label],i)=>`
       <a href="#${id}" style="--edge:${[45,43,41,39,38,37][i]}%">
-        <span>Qubit ${i+1} —</span><strong>${label}</strong><b aria-hidden="true">↗</b>
+        <span>Qubit 0${i+1}</span><strong>${label}</strong><b aria-hidden="true">↗</b>
       </a>`).join('')}
     </div>
   </div>

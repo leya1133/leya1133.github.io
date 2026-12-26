@@ -266,3 +266,97 @@ body:has(main section:target) footer>.pager{display:none}
  .pager a[data-step="-1"]:hover{transform:translateX(-4px)}
 }
 @keyframes chapter-in{from{opacity:.35;transform:translateX(var(--slide,14px))}}
+
+/* The instrument stays beside the open chapter on wide screens. */
+.home{width:min(1380px,92%);--paper:#071831;--wash:#102845;--ink:#ffe3a4;--muted:#dfca9f;--line:#b3985c55}
+[data-theme=dark] .home{--paper:#030d1c;--wash:#0b1d34}
+.home:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 70% 43%,#193e6266,transparent 50%),radial-gradient(#c3aa6c25 .7px,transparent .9px) 0 0/26px 26px;mask-image:linear-gradient(100deg,transparent 8%,black 76%)}
+.home header{border-color:var(--line);height:72px}
+.home nav{font:13px monospace}
+.home main{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);column-gap:2%;align-items:center}
+.home .hero{display:block;position:relative;grid-area:1/1;padding:36px 0 48px 3%}
+.home h1{font-size:clamp(76px,8.4vw,126px);line-height:.83;margin:38px 0 32px}
+.home h1 i{display:block;font-weight:normal;letter-spacing:-.07em;padding-bottom:.1em;background-image:linear-gradient(115deg,#ac7224,#ffe6a2 34%,#d59a39 68%,#ffe59a)}
+.home .portrait{position:absolute;inset:14% 0 auto auto;width:31%;background:none;transform:rotate(-12deg)}
+.home .portrait figure{transform:rotate(12deg);width:64%}
+.home .portrait svg{stroke-width:1.3}
+.home .open{font-size:11px;letter-spacing:.05em}
+.home .intro>strong{max-width:22em;font-size:clamp(20px,1.8vw,28px);font-weight:500;line-height:1.2}
+.home .intro p{max-width:46ch;font-size:16px;line-height:1.65}
+.home .actions{font-size:13px;gap:14px}
+.home .actions a{border-radius:40px}
+.home .actions .primary,.home .actions .secondary{padding:12px 15px}
+.home .explore{grid-area:2/1;margin:0;padding:16px 0 16px 3%;font:13px monospace}
+#machine{grid-area:1/2;min-width:0;position:relative;padding:24px 0;border:0;background:none;isolation:isolate}
+#machine:before{content:'';position:absolute;inset:2% 7% 2% -6%;z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse closest-side at 38% 51%,transparent 0 16%,#dcbd761e 16.1% 16.35%,transparent 16.5% 20%),radial-gradient(ellipse closest-side at 38% 51%,#25548377,transparent);transform:rotate(24deg);mask-image:radial-gradient(ellipse closest-side,black 75%,transparent)}
+#machine h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.instrument{display:flex;align-items:center;justify-content:space-between;padding:0 0 0 8%;margin-bottom:14px;gap:14px}
+.instrument:before{content:'✦';color:var(--gold)}
+.instrument:after{content:'';height:1px;background:var(--line);flex:1}
+.instrument button{order:1;font-size:15px;color:var(--accent);border-color:var(--line)}
+.assembly canvas{position:absolute;inset:0 auto 0 0;width:60%;height:100%;pointer-events:none}
+.assembly canvas+svg{display:none}
+.assembly svg{width:60%}
+.layers a{height:clamp(64px,6.75vw,104px);display:flex;align-items:start;justify-content:center;flex-direction:column;padding-left:66%;gap:3px;text-align:left;text-decoration:none}
+.layers a:before,.layers a:after{left:calc(var(--edge) * 1.21)}
+.layers a:before{right:37%;background:linear-gradient(90deg,#bd903e,#fdd68955)}
+.layers span{font:11px monospace;color:#c89144;letter-spacing:.12em;text-transform:uppercase}
+.layers strong{font:normal clamp(22px,2.1vw,34px) var(--serif)}
+.layers b{display:none}
+.layers a:is([aria-current=location],:hover,:focus-visible){background:linear-gradient(90deg,transparent 35%,#c298441f,transparent);color:#ffda83}
+.layers a:is([aria-current=location],:hover,:focus-visible) strong{transform:translateX(5px)}
+.layers a[aria-current=location]:after{box-shadow:0 0 14px 3px #eca434;background:#ffedb4}
+#all{grid-area:2/2;padding:15px 0;justify-content:end;gap:26px}
+#all a{font:13px monospace}
+.home section{grid-column:1/-1;border-top:1px solid var(--line)}
+.home section:not(:target){padding-inline:4%}
+.home footer{border-color:var(--line)}
+@media(min-width:1051px){
+ .home:has(main section:target) main{grid-template-columns:minmax(0,59fr) minmax(0,41fr);align-items:start}
+ .home:has(main section:target) :is(.hero,.explore){display:none}
+ .home:has(main section:target) #machine{position:sticky;top:8px;grid-area:1/2}
+ .home:has(main section:target) .layers a{height:clamp(56px,5.6vw,88px)}
+ .home:has(main section:target) .layers strong{font-size:clamp(18px,1.65vw,26px)}
+ .home main section:target{grid-area:1/1;border:0}
+ .home main section:target :is(.job,.study){grid-template-columns:1fr;gap:20px;padding:30px 0}
+ .home main section:target .plot svg{max-width:360px;display:block;margin:auto}
+ .home main section:target h2{font-size:clamp(38px,4vw,64px)}
+ .home main section:target .course{font-size:14px}
+}
+@media(max-width:1050px){
+ .home main{display:block}
+ .home .hero{max-width:680px;margin:auto;padding:40px 0 22px}
+ .home h1{font-size:clamp(75px,13vw,110px)}
+ .home .portrait{right:4%;top:13%}
+ .home .intro p{max-width:60ch}
+ .home .explore{margin:auto;padding:14px 0}
+ #machine{max-width:630px;margin:auto}
+ .layers a{height:clamp(51px,13vw,96px)}
+ .layers strong{font-size:clamp(18px,4.8vw,28px)}
+ #all{justify-content:space-between}
+ .home section:not(:target){padding-inline:0}
+}
+@media(max-width:800px){
+ .home header{height:auto}
+ .home header nav{display:none}
+ .home .open{font-size:10px}
+ .home .hero{padding-top:26px}
+ .home h1{font-size:clamp(60px,16vw,102px);margin:24px 0 20px}
+ .home .intro p{font-size:15px}
+ .home .portrait{top:14%;right:0;width:38%}
+ .home .portrait figure{width:73%}
+ .home .actions{gap:10px 6px;font-size:12px}
+ .home .actions .primary,.home .actions .secondary{padding:11px 6px}
+ .instrument{padding:0;gap:8px}
+ .instrument small,.layers span{font-size:10px}
+ .layers a{padding-left:64%}
+ .layers a:before{right:38%}
+ .layers strong{font-size:clamp(17px,5vw,26px)}
+ #all a{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .layers strong{transition:transform .24s ease-out}
+ .assembly canvas{animation:enter .55s ease-out}
+}
+#machine{overflow:clip;overflow-clip-margin:5px}
+.home .hero{overflow:clip;overflow-clip-margin:8px}

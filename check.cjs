@@ -51,6 +51,12 @@ async function check() {
       await page.setViewportSize({width,height:850})
       await page.goto(pathToFileURL('index.html').href)
       await page.click('.explore')
+      await page.waitForSelector('.assembly canvas')
+      const motion=page.locator('#motion')
+      assert.equal(await motion.getAttribute('aria-pressed'),'true')
+      await motion.click()
+      assert.equal(await motion.getAttribute('aria-pressed'),'false')
+      await motion.click()
       for (const [i,id] of ['research','kuayz','deneyim','projeler','sertifikalar','iletisim'].entries()) {
         const row = page.locator('.layers a').nth(i)
         await row.click({position:{x:50,y:20}})

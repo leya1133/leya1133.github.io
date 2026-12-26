@@ -34,9 +34,9 @@ for(const en of [false,true]){
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="${t('en','tr')}" href="${site+(file(id,!en)==='index.html'?'':file(id,!en))}">
 <meta property="og:type" content="website"><meta property="og:url" content="${url}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
-<meta property="og:image" content="${site}media/profil.webp">
+<meta property="og:image" content="${site}media/layan-portrait.jpg">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="portfolio.css"><script src="yeni.js"></script></head>
-<body><a class="skip" href="#main">${t('İçeriğe geç','Skip to content')}</a>
+<body class="${id==='index'?'home':'detail'}"><a class="skip" href="#main">${t('İçeriğe geç','Skip to content')}</a>
 <header><a class="brand" href="${home}">LB<i>.</i></a><nav>${Object.entries(nav).map(([k,v])=>`<a href="${id==='index'?'':home}#${k}">${v}</a>`).join('')}</nav>
 <div class="tools"><a id="language" href="${file(id,!en)}" aria-label="${t('English','Türkçe')}">${t('<b>TR</b> / EN','TR / <b>EN</b>')}</a>
 <button id="theme" aria-label="${t('Gece laciverti','Midnight navy')}">◐</button></div></header>
@@ -107,13 +107,14 @@ for(const en of [false,true]){
  const desc=t('Fırat Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim. Yapay zekâ sistemleri geliştiriyor, kuantum yazılımının güvenilirliğini araştırıyorum.','I’m a final-year Software Engineering student at Fırat University. I build AI systems and research quantum software reliability.')
  const labels=t('Problem|Katkım|Teknik yaklaşım|Mühendislik zorluğu|Durum|Yetkinlikler','Problem|My contribution|Approach|Engineering challenge|Status|Skills').split('|')
  page('index','Layan Bassout | AI Engineer &amp; Quantum Computing Researcher',desc,`
- <div class="hero"><div><small class="open">${availability}</small>
- <h1>Layan <i>Bassout</i></h1><strong>AI Engineer &amp; Quantum Computing Researcher</strong>
+ <div class="hero"><div class="intro">
+ <small class="open">${availability}</small><h1>Layan <i>Bassout</i></h1><strong>AI Engineer &amp; Quantum Computing Researcher</strong>
  <p>${desc} <b>${t('GNO 3,35/4,00','GPA 3.35/4.00')}</b></p>
  <div class="actions"><a class="primary" href="#research">${t('Araştırmalarımı incele','Explore research')} ↓</a><a class="secondary" download href="Layan_CV_2026.pdf">${t("CV’yi indir","Download CV")} ↓</a><a href="${github}">GitHub ↗</a><a href="${linkedin}">LinkedIn ↗</a></div></div>
  <div class="portrait"><svg viewBox="0 0 420 360" aria-hidden="true">${Array.from({length:12},(_,i)=>`<ellipse cx="210" cy="180" rx="206" ry="119" transform="rotate(${-42+i*6} 210 180)"/>`).join('')}</svg><figure><div class="portrait-frame"><img src="media/layan-portrait.jpg" width="1200" height="1600" alt="Layan Bassout" fetchpriority="high"></div><figcaption>Fig. 01 <span>Fırat ${t('Üniversitesi','University')} · TR</span></figcaption></figure></div></div>
  <a class="explore" href="#machine">${t("Kuantum bilgisayarla ke\u015ffet","Explore the quantum computer")} ↓</a>
  ${require('./machine.cjs')(t,nav)}
+ <script defer src="cryostat.js"></script>
  ${section('research','01',t('Kuantum araştırmaları','Quantum research'),research)}
  ${section('kuayz','02',t('KUAYZ · Kuantum Yapay Zekâ Topluluğu','KUAYZ · Quantum AI Club'),`<article class="job"><div><small>Core Team · ${t('Fırat Üniversitesi','Fırat University')}</small><h3>2, 4 &amp; 7 ${t('Aralık','December')} 2026</h3><p>${t('Prof. Dr. Mehmet Karaköse danışmanlığında ilk kuantum eğitim serisinin organizasyonunda yer aldım. 150’den fazla katılımcıyla kuantum hesaplamayı, kuantum bilgisayarları ve yazılım ekosistemini ele aldık.','I helped organise our first quantum training series under the guidance of Prof. Dr. Mehmet Karaköse. More than 150 participants joined sessions on quantum computing, quantum computers and the software ecosystem.')}</p></div>${gallery(['kuayz-sertifika'],t('KUAYZ belgesi','KUAYZ certificate'))}</article>
 <div class="kuayz-gallery">
