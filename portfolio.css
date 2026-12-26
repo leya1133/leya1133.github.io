@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
-:root{--paper:#faf8ff;--ink:#211733;--muted:#514865;--accent:#6932bd;--teal:#00756d;--line:#d4cbe3;--wash:#efeafb;--serif:Georgia,'Times New Roman',serif}
-[data-theme=dark]{color-scheme:dark;--paper:#151122;--ink:#fcf7ff;--muted:#d3c9e5;--accent:#c4a4ff;--teal:#63e5cf;--line:#4c4064;--wash:#251e39}
+:root{--paper:#faf8f1;--ink:#0a1e39;--muted:#405068;--accent:#122e53;--gold:#865710;--line:#d6cebb;--wash:#f0ebdc;--serif:Georgia,'Times New Roman',serif}
+[data-theme=dark]{color-scheme:dark;--paper:#061328;--ink:#fff8e8;--muted:#c3cee0;--accent:#f4ce7c;--gold:#efbd58;--line:#374962;--wash:#102540}
 body{background:var(--paper);color:var(--ink);width:min(1160px,89%);margin:auto;font:16px/1.6 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
 a{color:inherit;text-decoration:none}
 a:hover,summary:hover,.link,i,.tech,.tools b,small{color:var(--accent)}
@@ -33,7 +33,7 @@ p,.job,dd{color:var(--muted)}
 figure{margin:0}
 .portrait figure{background:white;padding:11px 11px 0;width:65%;transform:rotate(4deg);box-shadow:0 7px 22px #14275025}
 img{display:block;width:100%;height:auto}
-.portrait figcaption{font-size:10px;color:#512787;padding:10px 0}
+.portrait figcaption{font-size:10px;color:#122e53;padding:10px 0}
 section,footer{padding:74px 0 12px}
 h2{font-size:clamp(35px,4.3vw,60px);margin-bottom:35px}
 h2 small{vertical-align:middle;margin-right:14px}
@@ -113,45 +113,15 @@ dd{margin-bottom:8px}
 
 [hidden]{display:none!important}
 .explore{display:block;width:fit-content;margin:-20px 0 20px;color:var(--accent);font-weight:600}
-#qubit{display:grid;grid-template-columns:45% 1fr;align-items:center;gap:5%;padding:42px 4%;background:var(--wash);border-bottom:1px solid var(--line)}
-.dial svg{display:block;width:100%;max-width:440px;margin:auto;color:var(--accent);touch-action:none;cursor:crosshair;user-select:none}
-.dial text{fill:var(--ink);font:13px monospace;text-anchor:middle}
-.tick circle{fill:var(--paper);stroke:var(--accent)}
-.current circle{fill:var(--accent)}
-.current text{fill:var(--paper)}
-#measure:disabled{opacity:.75}
-.controls h2{margin:10px 0;font-size:clamp(32px,4vw,50px)}
-.controls p{font-size:15px;margin:10px 0}
-.controls label,.prob,#reading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:600 14px monospace;color:var(--accent)}
-#theta{width:100%;margin:0;height:35px;accent-color:var(--accent);cursor:pointer}
-.parts{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
-#qubit button{border-radius:5px;width:auto;height:auto;font:600 14px/1.4 'Segoe UI',sans-serif;padding:9px 12px}
-.parts button[aria-pressed=true]{color:var(--accent);border-color:currentColor;background:var(--paper)}
-#all{display:inline-block;margin:10px}
-#reading{padding:20px 0;border-bottom:1px solid var(--line)}
-@media(prefers-reduced-motion:no-preference){#qubit:has(#measure:disabled) #vector{transition:transform .52s cubic-bezier(.23,.8,.25,1.18)}}
-@media(max-width:800px){
-#qubit{grid-template-columns:1fr;gap:12px;padding:20px 4%}
-.dial svg{max-width:290px}
-.parts{margin:12px 0}
-#qubit button{font-size:13px;padding:8px}
-.explore{margin:0 0 16px}
-}
-
-/* Two colours distinguish the basis states throughout the dial. */
-.open,.tech,#one,#vector,.explore,#reading output{color:var(--teal)}
-.open:before{background:var(--teal)}
-.portrait ellipse:nth-child(3n){stroke:var(--teal)}
+@media(max-width:800px){.explore{margin:0 0 16px}}
+.open,.tech,.explore{color:var(--gold)}
+.open:before{background:var(--gold)}
+.portrait ellipse:nth-child(3n){stroke:var(--gold)}
 .portrait ellipse:nth-child(4n){stroke-dasharray:4 7}
-.hero i{background:linear-gradient(110deg,var(--accent) 25%,var(--teal));background-clip:text;color:transparent;padding-right:.09em}
-#qubit{background:radial-gradient(ellipse at 18% 60%,color-mix(in srgb,var(--teal) 11%,transparent),transparent 58%),var(--wash)}
-.distribution{margin-top:10px;height:6px;border-radius:6px;overflow:hidden;background:var(--teal)}
-.distribution:before{content:"";display:block;background:var(--accent);height:100%;width:var(--p0)}
+.hero i{background:linear-gradient(110deg,var(--accent) 25%,var(--gold));background-clip:text;color:transparent;padding-right:.09em}
 @keyframes enter{from{opacity:.3;transform:translateY(14px)}}
 @keyframes orbit{from{transform:rotate(-24deg)}to{transform:rotate(0)}}
-@keyframes pulse{0%{opacity:.85;transform:scale(.22)}100%{opacity:0;transform:scale(1.12)}}
 @keyframes trace{from{stroke-dashoffset:105}to{stroke-dashoffset:0}}
-@keyframes selectTick{50%{transform:scale(1.24)}}
 @media(prefers-reduced-motion:no-preference){
   .hero h1,.hero strong,.hero p,.actions{animation:enter .55s ease-out backwards}
   .hero strong{animation-delay:.08s}
@@ -159,19 +129,60 @@ dd{margin-bottom:8px}
   .actions{animation-delay:.22s}
   .portrait svg{animation:orbit 2.5s ease-out}
   .portrait ellipse:nth-child(4n){animation:trace 4s linear}
-  .portrait figure,.primary,.secondary,.photos img,.parts button,#theme{transition:transform .28s ease,background-color .3s,color .3s}
+  .portrait figure,.primary,.secondary,.photos img,#theme{transition:transform .28s ease,background-color .3s,color .3s}
   .portrait:hover figure{transform:rotate(-2deg) scale(1.03)}
-  .primary:hover,.secondary:hover,.photos a:hover img,.parts button:hover{transform:translateY(-4px)}
+  .primary:hover,.secondary:hover,.photos a:hover img{transform:translateY(-4px)}
   #theme:hover{transform:rotate(40deg)}
   body{transition:background-color .32s,color .32s}
-  .distribution:before{transition:width .16s ease-out}
-  .current circle{animation:selectTick .34s ease-out}
-  #qubit:has(#measure:disabled) .wave{animation:pulse .7s ease-out}
-  #qubit:has(#measure:disabled) #vector circle:first-of-type{animation:selectTick .5s;transform-box:fill-box;transform-origin:center}
-  .arrive,details[open]>:not(summary),#reading:not([hidden]){animation:enter .55s ease-out}
+  .arrive,details[open]>:not(summary){animation:enter .55s ease-out}
   .arrive .plot polyline{stroke-dasharray:1;animation:draw 1.2s ease-out backwards}
 }
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media(forced-colors:active){.hero i{color:CanvasText;background:none}}
 .portrait-frame{aspect-ratio:1;overflow:hidden}
 .portrait-frame img{transform:scale(1.65);transform-origin:34% 77%}
+
+#machine{background:radial-gradient(ellipse at 30% 48%,#203e60,#0a1e38 52%,#06142a);color:#fff7e6;padding:34px 5% 26px;border:1px solid #967338;text-align:center}
+#machine small,.layers span,.layers b{color:#edc47a}
+#machine h2{font-size:clamp(30px,3.5vw,48px);margin:7px 0 20px}
+.assembly{max-width:850px;margin:auto;position:relative;isolation:isolate}
+.assembly svg{position:absolute;inset:0;width:49%;height:100%;pointer-events:none}
+.layers a{display:flex;gap:16px;align-items:center;padding-left:57%;position:relative;color:#fff8e9;height:clamp(63px,7vw,90px);font:clamp(23px,2.5vw,34px) var(--serif);letter-spacing:-.02em}
+.layers span{font:14px monospace}
+.layers b{margin-left:auto;font:20px sans-serif}
+.layers a:before,.layers a:after{content:'';position:absolute;left:var(--edge);background:#c4a466;top:50%}
+.layers a:before{height:1px;right:46%}
+.layers a:after{width:7px;height:7px;margin:-3px;border-radius:50%}
+.layers a:is(:hover,:focus-visible){color:#ffda87;text-decoration:none;background:linear-gradient(90deg,transparent,#edbd591c,transparent);outline-color:#ffd686}
+.layers a:is(:hover,:focus-visible):after{background:#fff6bf;box-shadow:0 0 12px 3px #eeb957}
+.stage{transition:filter .24s}
+#all{display:flex;justify-content:space-between;gap:14px;padding-top:24px}
+body:has(main section:target,footer:target) main section:not(:target){display:none}
+main section,footer{scroll-margin-top:68px}
+@media(max-width:650px){
+  #machine{padding:22px 3%}
+  .layers a{height:clamp(46px,13vw,68px);padding-left:54%;gap:5px;font-size:clamp(17px,4.8vw,24px)}
+  .layers span{font-size:10px}
+  .layers b{display:none}
+  .layers a:before{right:48%}
+  #all a{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .assembly.arrive .stage{animation:assemble .65s ease-out backwards;animation-delay:var(--delay)}
+  .layers a:hover b{transform:translate(3px,-3px)}
+  .layers b{transition:transform .25s}
+  main section:target,footer:target{animation:enter .4s ease-out}
+}
+@keyframes assemble{from{opacity:.15;translate:0 -23px}}
+.stage:nth-of-type(1){--delay:0ms}
+.assembly:has(a:nth-child(1):is(:hover,:focus-visible)) .stage:nth-of-type(1){filter:brightness(1.4) drop-shadow(0 0 4px #faaf3766)}
+.stage:nth-of-type(2){--delay:80ms}
+.assembly:has(a:nth-child(2):is(:hover,:focus-visible)) .stage:nth-of-type(2){filter:brightness(1.4) drop-shadow(0 0 4px #faaf3766)}
+.stage:nth-of-type(3){--delay:160ms}
+.assembly:has(a:nth-child(3):is(:hover,:focus-visible)) .stage:nth-of-type(3){filter:brightness(1.4) drop-shadow(0 0 4px #faaf3766)}
+.stage:nth-of-type(4){--delay:240ms}
+.assembly:has(a:nth-child(4):is(:hover,:focus-visible)) .stage:nth-of-type(4){filter:brightness(1.4) drop-shadow(0 0 4px #faaf3766)}
+.stage:nth-of-type(5){--delay:320ms}
+.assembly:has(a:nth-child(5):is(:hover,:focus-visible)) .stage:nth-of-type(5){filter:brightness(1.4) drop-shadow(0 0 4px #faaf3766)}
+.stage:nth-of-type(6){--delay:400ms}
+.assembly:has(a:nth-child(6):is(:hover,:focus-visible)) .stage:nth-of-type(6){filter:brightness(1.4) drop-shadow(0 0 4px #faaf3766)}
