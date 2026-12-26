@@ -95,7 +95,7 @@ for(const en of [false,true]){
  <h1>Layan <i>Bassout</i></h1><strong>AI Engineer &amp; Quantum Computing Researcher</strong>
  <p>${desc} <b>${t('GNO 3,35/4,00','GPA 3.35/4.00')}</b></p>
  <div class="actions"><a class="primary" href="#research">${t('Araştırmalarımı incele','Explore research')} ↓</a><a class="secondary" download href="Layan_CV_2026.pdf">${t("CV’yi indir","Download CV")} ↓</a><a href="${github}">GitHub ↗</a><a href="${linkedin}">LinkedIn ↗</a></div></div>
- <div class="portrait"><svg viewBox="0 0 420 360" aria-hidden="true">${Array.from({length:12},(_,i)=>`<ellipse cx="210" cy="180" rx="206" ry="119" transform="rotate(${-42+i*6} 210 180)"/>`).join('')}</svg><figure><img src="media/profil.webp" width="500" height="500" alt="Layan Bassout" fetchpriority="high"><figcaption>Fig. 01 <span>Fırat ${t('Üniversitesi','University')} · TR</span></figcaption></figure></div></div>
+ <div class="portrait"><svg viewBox="0 0 420 360" aria-hidden="true">${Array.from({length:12},(_,i)=>`<ellipse cx="210" cy="180" rx="206" ry="119" transform="rotate(${-42+i*6} 210 180)"/>`).join('')}</svg><figure><div class="portrait-frame"><img src="media/layan-portrait.jpg" width="1200" height="1600" alt="Layan Bassout" fetchpriority="high"></div><figcaption>Fig. 01 <span>Fırat ${t('Üniversitesi','University')} · TR</span></figcaption></figure></div></div>
  <a class="explore" hidden href="#qubit">|ψ⟩ · ${t("Kübitle keşfet","Explore with a qubit")} ↓</a>
  ${require('./qubit.cjs')(t,nav)}
  ${section('research','01',t('Kuantum araştırmaları','Quantum research'),research)}
