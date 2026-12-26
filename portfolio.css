@@ -186,3 +186,8 @@ main section,footer{scroll-margin-top:68px}
 .assembly:has(a:nth-child(5):is(:hover,:focus-visible)) .stage:nth-of-type(5){filter:brightness(1.4) drop-shadow(0 0 4px #faaf3766)}
 .stage:nth-of-type(6){--delay:400ms}
 .assembly:has(a:nth-child(6):is(:hover,:focus-visible)) .stage:nth-of-type(6){filter:brightness(1.4) drop-shadow(0 0 4px #faaf3766)}
+
+.kuayz-gallery{display:grid;grid-template-columns:880fr 1067fr;gap:16px}
+#kuayz .kuayz-gallery img{height:auto;width:100%}
+.kuayz-gallery a:hover{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:650px){.kuayz-gallery{grid-template-columns:1fr}}
