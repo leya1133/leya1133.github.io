@@ -113,8 +113,8 @@ for(const en of [false,true]){
      <div><h1>Layan <br>Bassout</h1><p>AI Engineer &amp; Quantum Computing Researcher</p></div>
    </div>
    <div class="intro">
-     <p>${t('Fırat Üniversitesi’nde yazılım mühendisliği son sınıf öğrencisiyim. Tahweel’de Arapça ve İngilizce konuşan bir finans asistanı üzerinde çalıştım.','I’m a final-year software engineering student at Fırat University. At Tahweel, I worked on a financial assistant that speaks Arabic and English.')}</p>
-     <p>${t('Şimdi kuantum derleyicilerini test ediyorum. Qiskit bir devreyi sadeleştirdiğinde hâlâ aynı hesabı yaptığını nasıl anlayabiliriz?','I now test quantum compilers. When Qiskit simplifies a circuit, how can we tell whether it still performs the same computation?')}</p>
+     <p>${t('Fırat Üniversitesi’nde yazılım mühendisliği son sınıf öğrencisiyim.','I’m a final-year software engineering student at Fırat University.')}</p>
+     <p>${t('Kuantum derleyicilerini test ediyorum. Qiskit bir devreyi sadeleştirdiğinde hâlâ aynı hesabı yaptığını nasıl anlayabiliriz?','I test quantum compilers. When Qiskit simplifies a circuit, how can we tell whether it still performs the same computation?')}</p>
    </div>
    <p class="placement">${t('2027 baharında uzun dönem iş yeri eğitimi arıyorum.','I’m looking for a long-term placement for spring 2027.')} <b>${t('GNO 3,35/4,00','GPA 3.35/4.00')}</b></p>
    <div class="actions"><a class="primary" href="#research">${t('Araştırmalarımı incele','Explore research')} →</a><a download href="Layan_CV_2026.pdf">${t("CV’yi indir","Download CV")} ↓</a><a href="${github}">GitHub ↗</a><a href="${linkedin}">LinkedIn ↗</a></div>
