@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
-:root{--paper:#faf8f1;--ink:#0a1e39;--muted:#405068;--accent:#122e53;--gold:#865710;--line:#d6cebb;--wash:#f0ebdc;--serif:Georgia,'Times New Roman',serif}
-[data-theme=dark]{color-scheme:dark;--paper:#061328;--ink:#fff8e8;--muted:#c3cee0;--accent:#f4ce7c;--gold:#efbd58;--line:#374962;--wash:#102540}
+:root{color-scheme:dark;--paper:#0b203c;--ink:#f7d995;--muted:#dfc99e;--accent:#f3c565;--gold:#eab64e;--line:#586078;--wash:#122c4e;--serif:Georgia,'Times New Roman',serif}
+[data-theme=dark]{color-scheme:dark;--paper:#061328;--ink:#f7d995;--muted:#dfc99e;--accent:#f4ce7c;--gold:#efbd58;--line:#374962;--wash:#102540}
 body{background:var(--paper);color:var(--ink);width:min(1160px,89%);margin:auto;font:16px/1.6 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
 a{color:inherit;text-decoration:none}
 a:hover,summary:hover,.link,i,.tech,.tools b,small{color:var(--accent)}
@@ -31,9 +31,9 @@ p,.job,dd{color:var(--muted)}
 .portrait{display:grid;place-items:center;position:relative;isolation:isolate;background:radial-gradient(var(--line) .8px,transparent 1px) center/15px 15px;aspect-ratio:1.18}
 .portrait svg{width:100%;position:absolute;fill:none;stroke:var(--accent);stroke-width:.85;z-index:-1}
 figure{margin:0}
-.portrait figure{background:white;padding:11px 11px 0;width:65%;transform:rotate(4deg);box-shadow:0 7px 22px #14275025}
+.portrait figure{background:var(--wash);padding:11px 11px 0;width:65%;transform:rotate(4deg);box-shadow:0 7px 22px #14275025}
 img{display:block;width:100%;height:auto}
-.portrait figcaption{font-size:10px;color:#122e53;padding:10px 0}
+.portrait figcaption{font-size:10px;color:var(--gold);padding:10px 0}
 section,footer{padding:74px 0 12px}
 h2{font-size:clamp(35px,4.3vw,60px);margin-bottom:35px}
 h2 small{vertical-align:middle;margin-right:14px}
@@ -41,10 +41,6 @@ h3{font-size:clamp(30px,3vw,42px);margin:12px 0;color:var(--ink)}
 .job,.study,details,.course,footer{border-top:1px solid var(--line)}
 .plot,.paper figure,.flow{background:var(--wash);padding:24px;text-align:center;color:var(--accent)}
 .plot svg{width:100%}
-.photos{display:flex;flex-wrap:wrap;gap:10px}
-.photos a{flex:1 1 125px}
-.photos img{height:200px;object-fit:cover}
-#kuayz img,details img{object-fit:contain;background:var(--wash)}
 details{padding:24px 0}
 summary{cursor:pointer;font-size:clamp(24px,2.6vw,35px);display:flex;justify-content:space-between}
 summary:after{content:'+';color:var(--accent)}
@@ -129,9 +125,9 @@ dd{margin-bottom:8px}
   .actions{animation-delay:.22s}
   .portrait svg{animation:orbit 2.5s ease-out}
   .portrait ellipse:nth-child(4n){animation:trace 4s linear}
-  .portrait figure,.primary,.secondary,.photos img,#theme{transition:transform .28s ease,background-color .3s,color .3s}
+  .portrait figure,.primary,.secondary,#theme{transition:transform .28s ease,background-color .3s,color .3s}
   .portrait:hover figure{transform:rotate(-2deg) scale(1.03)}
-  .primary:hover,.secondary:hover,.photos a:hover img{transform:translateY(-4px)}
+  .primary:hover,.secondary:hover{transform:translateY(-4px)}
   #theme:hover{transform:rotate(40deg)}
   body{transition:background-color .32s,color .32s}
   .arrive,details[open]>:not(summary){animation:enter .55s ease-out}
@@ -142,12 +138,12 @@ dd{margin-bottom:8px}
 .portrait-frame{aspect-ratio:1;overflow:hidden}
 .portrait-frame img{transform:scale(1.65);transform-origin:34% 77%}
 
-#machine{background:radial-gradient(ellipse at 30% 48%,#203e60,#0a1e38 52%,#06142a);color:#fff7e6;padding:34px 5% 26px;border:1px solid #967338;text-align:center}
+#machine{background:radial-gradient(ellipse at 30% 48%,#203e60,#0a1e38 52%,#06142a);color:var(--ink);padding:34px 5% 26px;border:1px solid #967338;text-align:center}
 #machine small,.layers span,.layers b{color:#edc47a}
 #machine h2{font-size:clamp(30px,3.5vw,48px);margin:7px 0 20px}
 .assembly{max-width:850px;margin:auto;position:relative;isolation:isolate}
 .assembly svg{position:absolute;inset:0;width:49%;height:100%;pointer-events:none}
-.layers a{display:flex;gap:16px;align-items:center;padding-left:57%;position:relative;color:#fff8e9;height:clamp(63px,7vw,90px);font:clamp(23px,2.5vw,34px) var(--serif);letter-spacing:-.02em}
+.layers a{display:flex;gap:16px;align-items:center;padding-left:57%;position:relative;color:var(--ink);height:clamp(63px,7vw,90px);font:clamp(23px,2.5vw,34px) var(--serif);letter-spacing:-.02em}
 .layers span{font:14px monospace}
 .layers b{margin-left:auto;font:20px sans-serif}
 .layers a:before,.layers a:after{content:'';position:absolute;left:var(--edge);background:#c4a466;top:50%}
@@ -187,7 +183,58 @@ main section,footer{scroll-margin-top:68px}
 .stage:nth-of-type(6){--delay:400ms}
 .assembly:has(a:nth-child(6):is(:hover,:focus-visible)) .stage:nth-of-type(6){filter:brightness(1.4) drop-shadow(0 0 4px #faaf3766)}
 
-.kuayz-gallery{display:grid;grid-template-columns:880fr 1067fr;gap:16px}
-#kuayz .kuayz-gallery img{height:auto;width:100%}
-.kuayz-gallery a:hover{outline:2px solid var(--gold);outline-offset:3px}
-@media(max-width:650px){.kuayz-gallery{grid-template-columns:1fr}}
+
+.portrait figure{border-radius:50%;padding:5px;background:var(--paper);border:1px solid var(--gold);transform:none}
+.portrait-frame{border-radius:50%}
+.portrait figcaption{display:none}
+.layers strong{font:inherit}
+.layers span{white-space:nowrap}
+.signal{opacity:0;pointer-events:none}
+.photos,.kuayz-gallery{display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 10px}
+.sphere{display:block;position:relative;aspect-ratio:1;flex:1;min-width:0;max-width:210px;border-radius:50%;border:1px solid var(--gold);padding:5px;background:var(--paper)}
+.sphere img{height:100%;border-radius:50%;object-fit:cover;background:var(--wash)}
+.sphere::before,.sphere::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.sphere::before{inset:21% -10%;border:1px solid var(--gold);transform:rotate(-32deg);clip-path:inset(0 0 0 0);opacity:.75;mask-image:linear-gradient(transparent 28%,black 54%)}
+.sphere::after{inset:-6%;border:1px solid #d9af584d;background:radial-gradient(circle at 50% 2%,var(--gold) 3px,transparent 4px)}
+.sphere:hover,.sphere:focus-visible{box-shadow:0 0 24px #d9ac513d}
+.sphere[href*="sertifika"] img,.sphere[href*="logo"] img,.sphere[href*="puan"] img,.sphere[href*="tubitak"] img,.sphere[href*="tahweel"] img{object-fit:contain}
+.kuayz-gallery .sphere{max-width:330px}
+.kuayz-gallery{gap:6%;padding-bottom:26px}
+.event,.project:has(.photos){display:grid;grid-template-columns:56% 40%;gap:4%;align-items:center;border-top:1px solid var(--line);padding-block:16px}
+.project:has(.photos) details{border:0}
+.event h3{font-size:clamp(23px,2.4vw,34px)}
+.events-title{margin:56px 0 24px;color:var(--gold)}
+#viewer{background:var(--paper);border:1px solid var(--gold);padding:10px;max-width:94vw;max-height:94dvh}
+#viewer::backdrop{background:#020b1be8}
+#viewer button{display:block;margin:0 0 10px auto;color:var(--gold)}
+#viewer img{max-width:88vw;max-height:77dvh;object-fit:contain;width:auto;margin:auto}
+@media(max-width:800px){
+ .event,.project:has(.photos){grid-template-columns:1fr;gap:6px}
+ .layers a{flex-direction:column;align-items:start;justify-content:center;gap:3px}
+ .layers b{display:none}
+ .layers span{font-size:11px}
+ .photos,.kuayz-gallery{gap:22px}
+ .layers a:before{right:48%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .assembly.arrive .signal{animation:transmit 2.5s linear var(--delay) infinite}
+ .assembly.arrive .stage{animation:assemble .65s ease-out var(--delay) backwards,energize 4.8s ease-in-out calc(var(--delay) * 10) infinite}
+ .assembly:hover .stage,.assembly:focus-within .stage{animation:none}
+ .sphere::after{animation:revolve 12s linear infinite}
+ .sphere:nth-child(even)::after{animation-direction:reverse}
+ .sphere:hover::after{animation-duration:3s}
+ .sphere img{transition:transform .3s}
+ .sphere:hover img{transform:scale(1.04)}
+ #viewer[open]{animation:enter .25s ease-out}
+ .layers a:is(:hover,:focus-visible)::after{animation:transfer .9s ease-out infinite}
+}
+@keyframes transfer{to{left:51%;opacity:0}}
+@keyframes transmit{0%,100%{opacity:0}20%,70%{opacity:.95}to{stroke-dashoffset:-602}}
+@keyframes energize{0%,28%,100%{filter:none}12%{filter:brightness(1.45) drop-shadow(0 0 5px #edbf5277)}}
+@keyframes revolve{to{transform:rotate(360deg)}}
+
+.sphere:is([href*="sertifika"],[href*="logo"],[href*="puan"],[href*="tubitak"]) img{filter:sepia(.8) brightness(.84)}
+section h2 small,footer small{text-transform:none}
+@media(max-width:980px){.layers strong{font-size:clamp(16px,2.5vw,24px)}}
+.sphere{overflow:clip;overflow-clip-margin:16px}
+.portrait{overflow:clip;overflow-clip-margin:12px}

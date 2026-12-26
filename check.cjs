@@ -32,7 +32,7 @@ async function check() {
         assert.notEqual(await theme.getAttribute('aria-pressed'), before)
         const result = await page.evaluate(async () => {
           document.querySelectorAll('details').forEach(item => { item.open = true })
-          await Promise.all(Array.from(document.images, img => { img.loading = 'eager'; return img.decode() }))
+          await Promise.all(Array.from(document.querySelectorAll('img[src]'), img => { img.loading = 'eager'; return img.decode() }))
           return { width: document.documentElement.scrollWidth,
             links: Array.from(document.links, a => a.href).filter(url => url.startsWith('file:')) }
         })
@@ -61,6 +61,11 @@ async function check() {
       await page.click('.layers a:first-child')
       await page.click('#all a:last-child')
       assert.equal(await page.locator('main section:visible').count(),5)
+      assert.equal(await page.locator('.layers span').count(),6)
+      await page.locator('.kuayz-gallery .sphere').first().click()
+      await page.locator('#viewer img').evaluate(img => img.decode())
+      await page.keyboard.press('Escape')
+      assert.equal(await page.locator('dialog:visible').count(),0)
       console.log('Layers',width,'OK')
     }
     assert.deepEqual(errors, [])

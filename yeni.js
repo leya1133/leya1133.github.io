@@ -32,3 +32,23 @@ addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.plot polyline').forEach(line => line.setAttribute('pathLength','1'))
   document.querySelectorAll('.study,.job,.flow,section h2,.assembly,.paper figure').forEach(item => observer.observe(item))
 })
+
+addEventListener('DOMContentLoaded', () => {
+  const viewer = document.querySelector('#viewer')
+  if (!viewer?.showModal) return
+  const photo = viewer.querySelector('img')
+  for (const link of document.querySelectorAll('.sphere')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return
+      event.preventDefault()
+      photo.src = link.href
+      photo.alt = link.querySelector('img').alt
+      viewer.setAttribute('aria-label', photo.alt)
+      viewer.showModal()
+    })
+  }
+  viewer.querySelector('button').onclick = () => viewer.close()
+  viewer.onclick = event => {
+    if (event.target === viewer) viewer.close()
+  }
+})
