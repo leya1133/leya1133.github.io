@@ -1,0 +1,118 @@
+{
+  "kuayz": {
+    "tr": [
+      "Çekirdek ekip üyesi olarak Fırat Üniversitesi’nde 2, 4 ve 7 Aralık 2026 tarihlerinde gerçekleştirdiğimiz ilk Kuantum Yapay Zekâ Eğitim Serisi’nin düzenlenmesinde yer aldım. Seriye 150’den fazla kişi katıldı.",
+      "Eğitimlerde kuantum hesaplamanın temellerini, kuantum bilgisayarları ve kuantum yazılım ekosistemini ele aldık."
+    ],
+    "en": [
+      "As a core team member, I helped organise Fırat University’s first Quantum AI Training Series on 2, 4 and 7 December 2026. More than 150 people attended.",
+      "We covered the fundamentals of quantum computing, quantum computers and the quantum software ecosystem."
+    ]
+  },
+  "compiler": {
+    "tr": [
+      "Beş Qiskit optimizasyon ve dönüşüm geçişini hedefleyen deneylerde 500 kuantum devresini değerlendirdim. C modülünde etkinleşen 655 yapay hatanın 622’sini tespit ettim (%94,96).",
+      "İki LLM ajanlı test üretim mimarisi geliştirdim. Analiz ajanı ile pass kaynak kodundan beklenen davranış ve API gereksinimlerini çıkarıp üretim ajanı ile hedefe yönelik test devreleri ürettim.",
+      "Test oracle bileşeninde metamorfik ilişkiler, MQT QCEC ile anlamsal eşdeğerlik ve JSON geçerlilik kontrollerini geliştiriyorum. LLM çıktısından bağımsız doğrulama hedefliyorum.",
+      "Thompson Sampling tabanlı tohum seçimi ve geri bildirim mekanizması tasarladım. Diferansiyel, metamorfik ve mutasyon tabanlı test yöntemlerini literatürde karşılaştırdım."
+    ],
+    "en": [
+      "I evaluated 500 quantum circuits across five Qiskit optimisation and transformation passes. Module C detected 622 of 655 activated injected faults (94.96%).",
+      "I developed a test generator with two LLM agents. The analysis agent extracted expected behaviour and API requirements from pass source code. The generation agent used them to produce targeted test circuits.",
+      "I’m developing a test oracle that checks metamorphic relations, semantic equivalence with MQT QCEC and JSON validity. My goal is to verify results independently of LLM output.",
+      "I designed a Thompson sampling strategy for seed selection and feedback. I also compared differential, metamorphic and mutation testing methods in the literature."
+    ]
+  },
+  "seismic": {
+    "tr": [
+      "Sismik olayları ayırt etmek üzere kuantum çekirdekli SVM (QSVM) prototipi geliştirdim. 8 kübitlik ZZ sadakat çekirdeği ve klasik RBF-SVM karşılaştırmasını deney tasarımına dahil ettim.",
+      "P/S genlik oranı ve spektral özelliklere dayalı bir öznitelik planı hazırladım. Dolanıklıksız ve projected kernel karşılaştırması, grup bazlı çapraz doğrulama ve bölgeler arası genelleme deneyleri tasarladım."
+    ],
+    "en": [
+      "I developed a quantum support vector machine (QSVM) prototype to distinguish seismic events. My experimental design includes an eight-qubit ZZ fidelity kernel and a comparison with a classical RBF-SVM.",
+      "I planned features based on P/S amplitude ratios and spectral characteristics. I designed experiments comparing non-entangling and projected kernels, with group-based cross-validation and tests of generalisation across regions."
+    ]
+  },
+  "tahweel": {
+    "tr": [
+      "Arapça ve İngilizce LLM tabanlı fintech asistanı Tahweel Boy için dil ve kullanıcı niyeti algılama, konuşma akışı, sistem promptu ve bilgi tabanı kurallarını geliştirdim.",
+      "Ülkeye özel para transferi, ücret bilgisi ve mobil bakiye yükleme gibi ürün senaryolarını yapılandırılmış konuşma kurallarına dönüştürdüm. Yanıtları sistematik test senaryolarıyla değerlendirdim."
+    ],
+    "en": [
+      "I developed language and intent detection, conversation flows, system prompts and knowledge base rules for Tahweel Boy, an LLM-based fintech assistant in Arabic and English.",
+      "I translated country-specific money transfer, fee and mobile top-up scenarios into structured conversation rules and evaluated responses with systematic test cases."
+    ]
+  },
+  "prodrom": {
+    "tr": [
+      "CVE kayıtlarına yönelik RAG tabanlı siber güvenlik asistanı geliştirdim. İlgili bilgiyi bulma, özetleme, sınıflandırma ve risk önceliklendirme iş akışları üzerinde çalıştım.",
+      "CrewAI ve Python asyncio ile SaaS fikirlerini değerlendiren 5 ajanlı sistem geliştirdim. Görev ayrıştırma, ajan koordinasyonu ve asenkron çalışma deneyimi kazandım."
+    ],
+    "en": [
+      "I developed a RAG-based cybersecurity assistant for CVE records. I worked on information retrieval, summarisation, classification and risk prioritisation.",
+      "I built a five-agent system to evaluate SaaS ideas using CrewAI and Python asyncio. I gained experience in task decomposition, agent coordination and asynchronous execution."
+    ]
+  },
+  "appberry": {
+    "tr": [
+      "Elektrikli araç şarj platformunun web geliştirme çalışmalarına React, Vite, shadcn UI ve Supabase ile katkı sağladım. Bileşen tabanlı arayüz geliştirme ve veri entegrasyonuyla çalıştım."
+    ],
+    "en": [
+      "I contributed to the web application for an EV charging platform using React, Vite, shadcn UI and Supabase, working on component-based interfaces and data integration."
+    ]
+  },
+  "api": {
+    "tr": [
+      "OpenAPI sözleşmesini 6 GET endpoint ve 38 parametre düzeyinde analiz edip Swagger UI ile 18 manuel test senaryosu yürüttük. Path/query doğrulama, filtreleme, sayfalama, HTTP durum kodları ve JSON yanıtlarını karşılaştırdık.",
+      "FastAPI tabanlı yerel test dokümantasyonu ile gerçek sunucu yanıtlarını ayırarak bulguları raporladık. Gereksinim izlenebilirliği ve sözleşme testi deneyimi kazandım."
+    ],
+    "en": [
+      "We analysed the OpenAPI contract for six GET endpoints and 38 parameters and ran 18 manual test scenarios in Swagger UI. We compared path and query validation, filtering, pagination, HTTP status codes and JSON responses.",
+      "We documented findings separately for the local FastAPI test documentation and responses from the live server. I gained experience in requirements traceability and contract testing."
+    ]
+  },
+  "fifthwave": {
+    "tr": [
+      "YOLOv11 ile telefon kullanımı, sigara ve emniyet kemeri tespiti için veri toplama, etiketleme, temizleme ve artırma çalışmaları yürüttüm. Küçük nesneler, örtülme ve sınıf dengesizliği problemleriyle çalıştım.",
+      "İletişim sorumlusu olarak 5G CAMARA Quality on Demand (QoD) ve düşük gecikmeli video iletimi için WebRTC/WebSocket tabanlı sistem mimarisi planlamasına katkı sağladım."
+    ],
+    "en": [
+      "I collected, labelled, cleaned and augmented data for YOLOv11 detection of phone use, smoking and seat belt use. I worked with small objects, occlusion and class imbalance.",
+      "As communications lead, I contributed to planning the system architecture for 5G CAMARA Quality on Demand (QoD) and low-latency video transmission using WebRTC and WebSocket."
+    ]
+  },
+  "rf": {
+    "tr": [
+      "RadioML 2018 I/Q verileri üzerinde 24 modülasyon sınıfı (5 analog, 19 dijital) için 1D-ResNet tabanlı sınıflandırma ve analog/dijital ayrımı üzerinde çalıştım.",
+      "db4 dalgacık tabanlı gürültü azaltma, iki başlıklı model mimarisi ve early stopping deneyleriyle sinyal ön işleme ve model değerlendirme yetkinliğimi geliştirdim."
+    ],
+    "en": [
+      "I worked on 1D-ResNet classification of 24 modulation classes (5 analogue and 19 digital) and analogue/digital discrimination using RadioML 2018 I/Q data.",
+      "I developed my signal preprocessing and model evaluation skills through experiments with db4 wavelet denoising, a dual-head model and early stopping."
+    ]
+  },
+  "tubitak": {
+    "tr": [
+      "Kabul edilen araştırma projesinin yürütücüsüyüm. Gereksinimleri belirleyip çevrimdışı PWA (React, Service Worker), WebSocket ile gerçek zamanlı koordinasyon ve NLP tabanlı ihtiyaç sınıflandırması içeren çözüm mimarisini planladım. Proje tasarım aşamasındadır."
+    ],
+    "en": [
+      "I lead this accepted research project. I defined requirements and planned an offline PWA using React and a service worker, real-time coordination via WebSocket and NLP-based needs classification. The project is in the design phase."
+    ]
+  },
+  "crypto": {
+    "tr": [
+      "XGBoost, LightGBM ve Random Forest modellerini kullanan FastAPI/React-TypeScript tabanlı bir platform geliştirdim. Model karşılaştırma ve makine öğrenmesi çıktılarının web uygulamasına entegrasyonu üzerinde çalıştım."
+    ],
+    "en": [
+      "I built a platform with FastAPI, React and TypeScript using XGBoost, LightGBM and Random Forest. I worked on comparing the models and integrating their predictions into the web application."
+    ]
+  },
+  "mindigo": {
+    "tr": [
+      "Takım kaptanı olarak ekibimle birlikte 4–7 ve 7–12 yaş gruplarına yönelik, yapay zekâ ile kişiselleştirilmiş bir çocuk gelişim ürünü fikri geliştirdim. Kullanıcı ihtiyaçlarını belirledik ve özellikleri önceliklendirdik. 179 takım arasından ilk 17’ye girdik."
+    ],
+    "en": [
+      "As team captain, I worked with my team to design an AI-personalised child development product for ages 4–7 and 7–12. We identified user needs and prioritised features. We placed in the top 17 of 179 teams."
+    ]
+  }
+}
