@@ -10,8 +10,22 @@ for(const en of [false,true]){
  const repo=name=>name?`<a class="link" href="${github}/${name}">GitHub ↗</a>`:''
  const gallery=(names,alt)=>`<div class="photos">${names.map((n,i)=>`<a class="sphere" href="media/${n}.webp"><img loading="lazy" src="media/${n}.webp" alt="${alt} · ${i+1}"></a>`).join('')}</div>`
  const nav={research:t('Araştırma','Research'),kuayz:'KUAYZ',deneyim:t('Deneyim','Experience'),projeler:t('Projeler','Projects'),sertifikalar:t('Eğitim','Education'),iletisim:t('İletişim','Contact')}
+ const chapters=Object.keys(nav)
+ function pager(id){
+   const current=chapters.indexOf(id)
+   function step(direction){
+     const index=(current+direction+chapters.length)%chapters.length
+     const target=chapters[index]
+     const label=direction<0?t('← Önceki kübit','← Previous qubit'):t('Sonraki kübit →','Next qubit →')
+     return `<a data-step="${direction}" href="#${target}"><span>${label}</span>Qubit ${index+1} · ${nav[target]}</a>`
+   }
+   return `<div class="pager" role="navigation" aria-label="${t('Kübitler arası geçiş','Qubit navigation')}">
+     ${step(-1)}<a class="hub" href="#machine" aria-label="${t('Katmanlara dön','Back to layers')}">${current+1}/${chapters.length}</a>${step(1)}
+   </div>`
+ }
  const availability=t('Bahar 2027 · Uzun dönem iş yeri eğitimine açığım','Spring 2027 · Open to long-term work placements')
  function page(id,title,desc,body){
+ const contactPager=id==='index'?pager('iletisim'):''
  const url=site+(file(id)==='index.html'?'':file(id))
  fs.writeFileSync(file(id),`<!doctype html>
 <html lang="${t('tr','en')}"><head>
@@ -27,8 +41,8 @@ for(const en of [false,true]){
 <div class="tools"><a id="language" href="${file(id,!en)}" aria-label="${t('English','Türkçe')}">${t('<b>TR</b> / EN','TR / <b>EN</b>')}</a>
 <button id="theme" aria-label="${t('Gece laciverti','Midnight navy')}">◐</button></div></header>
 <main id="main">${body}</main><dialog id="viewer"><button aria-label="${t('Kapat','Close')}">×</button><img alt=""></dialog>
-<footer id="iletisim"><small>Qubit 6 — ${nav.iletisim}</small><h2>${t('Birlikte çalışalım.','Let’s work together.')}</h2><p>${availability}</p>
-<a class="link" href="mailto:${mail}">${mail} ↗</a> <a href="${linkedin}">LinkedIn ↗</a> <a href="${github}">GitHub ↗</a></footer></body></html>`)
+<footer id="iletisim">${contactPager}<small>Qubit 6 — ${nav.iletisim}</small><h2>${t('Birlikte çalışalım.','Let’s work together.')}</h2><p>${availability}</p>
+<a class="link" href="mailto:${mail}">${mail} ↗</a> <a href="${linkedin}">LinkedIn ↗</a> <a href="${github}">GitHub ↗</a>${contactPager}</footer></body></html>`)
  }
  const projects=[
  ['FifthWave · '+t('5G ve yapay zekâ ile yol güvenliği','5G and AI for road safety'),'YOLOv11 · 5G CAMARA QoD · WebRTC · WebSocket','fifthwave-smart-road-safety',['teknofest-fifthwave','teknofest-puan'],
@@ -89,7 +103,7 @@ for(const en of [false,true]){
  page(id,name+' | Layan Bassout',question,`<article class="paper"><a class="link" href="${home}#research">← ${nav.research}</a>${tag}<h1>${name}</h1><p class="lead">${question}</p><b>${stack}</b><h2>${i?t('Planlanan mimari','Proposed architecture'):t('Sistem mimarisi','System architecture')}</h2>${diagram}${body}<a class="link" href="${file(studies[1-i][0])}">${studies[1-i][1]} →</a></article>`)
  return `<article class="study"><div>${tag}<h3><a href="${file(id)}">${name}</a></h3><p>${question}</p><a class="link" href="${file(id)}">${t('Araştırmayı incele','Explore study')} ↗</a></div><div class="plot"><svg viewBox="0 0 400 136" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6">${i?[30,68,106].map((y,j)=>`<polyline points="${Array.from({length:400},(_,x)=>x+','+(y+Math.sin(x*.7+j)*Math.cos(x*.22)*Math.exp(-Math.abs(x-95-j*42)/50)*23).toFixed(1)).join(' ')}"/>`).join(''):`<path d="M30 28H370 M30 68H370 M30 108H370 M150 28V68 M263 68V108"/><g fill="currentColor"><circle cx="150" cy="28" r="4"/><circle cx="263" cy="68" r="4"/></g><circle cx="150" cy="68" r="10"/><circle cx="263" cy="108" r="10"/>${[[70,28,'H'],[206,68,'Z'],[320,108,'X']].map(([x,y,k])=>`<rect x="${x-14}" y="${y-14}" width="28" height="28" fill="var(--paper)"/><text x="${x}" y="${y+6}" text-anchor="middle" stroke="none" fill="currentColor">${k}</text>`).join('')}`}</svg><small>${i?t('?ematik sinyal','Signal schematic')+' ? ':''}${stack}</small></div></article>`
  }).join('')
- const section=(id,num,name,html)=>`<section id="${id}"><h2><small>Qubit ${Number(num)} —</small> ${name}</h2>${html}</section>`
+ const section=(id,num,name,html)=>`<section id="${id}">${pager(id)}<h2><small>Qubit ${Number(num)} —</small> ${name}</h2>${html}${pager(id)}</section>`
  const desc=t('Fırat Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim. Yapay zekâ sistemleri geliştiriyor, kuantum yazılımının güvenilirliğini araştırıyorum.','I’m a final-year Software Engineering student at Fırat University. I build AI systems and research quantum software reliability.')
  const labels=t('Problem|Katkım|Teknik yaklaşım|Mühendislik zorluğu|Durum|Yetkinlikler','Problem|My contribution|Approach|Engineering challenge|Status|Skills').split('|')
  page('index','Layan Bassout | AI Engineer &amp; Quantum Computing Researcher',desc,`

@@ -52,3 +52,8 @@ addEventListener('DOMContentLoaded', () => {
     if (event.target === viewer) viewer.close()
   }
 })
+
+document.addEventListener('click', event => {
+  const step = event.target.closest('.pager [data-step]')
+  root.style.setProperty('--slide', step?.dataset.step === '-1' ? '-14px' : '14px')
+})

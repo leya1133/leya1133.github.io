@@ -59,6 +59,14 @@ async function check() {
         await page.click('#all a:first-child')
       }
       await page.click('.layers a:first-child')
+      const ids=['research','kuayz','deneyim','projeler','sertifikalar','iletisim']
+      for (const dir of [1,-1]) {
+        for(let i=0;i<ids.length;i++){
+          const links=page.locator(':target > .pager [data-step="'+dir+'"]')
+          await links.nth(i%2).click()
+          assert.equal(new URL(page.url()).hash, '#'+ids[(ids.length+dir*(i+1))%ids.length])
+        }
+      }
       await page.click('#all a:last-child')
       assert.equal(await page.locator('main section:visible').count(),5)
       assert.equal(await page.locator('.layers span').count(),6)
