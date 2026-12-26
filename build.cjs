@@ -49,6 +49,8 @@ for(const en of [false,true]){
  ['Prodrom','AI Engineering Intern','07 — 08 / 2026',['prodrom-calisma','prodrom-teknokent'],t('Güvenlik ekiplerinin CVE kayıtlarını önceliklendirmesi için ilgili bilgileri getiren, özetleyen ve sınıflandıran bir RAG asistanı geliştirdim.','I built a RAG assistant that retrieves, summarises and classifies CVE records to help security teams prioritise vulnerabilities.')+' '+repo('cve-pulse')+'<p>'+t('Test Your Idea’da SaaS fikirlerini değerlendiren beş uzman CrewAI ajanını Python asyncio ile paralel çalıştırdım. Sonuçları grafikler ve PDF raporlarında birleştirdim.','In Test Your Idea I coordinated five specialist CrewAI agents in parallel with Python asyncio to evaluate SaaS ideas. I combined their findings in charts and PDF reports.')+' '+repo('test-your-idea')+'</p>'],
  ['AppBerrySoft','Software Engineering Intern','07 — 08 / 2025',['appberrysoft'],t('Elektrikli araç şarj platformunda servis verilerini arayüze taşımak için React, Vite ve shadcn/ui ile bileşenler geliştirdim. Supabase veri entegrasyonuna katkı sağladım.','I built React components with Vite and shadcn/ui to display service data on an EV charging platform and contributed to Supabase integration.')]
  ]
+ const activityGroup=(title,items)=>`<div class="activity-group"><h3 class="events-title">${title}</h3>
+ ${items.map(([name,photos])=>`<article class="event"><h4>${name}</h4>${gallery(photos,name)}</article>`).join('')}</div>`
  const courses=[
  ['Edureka','Quantum Computing Algorithms and Programming',t('Tamamlandı','Completed')],
  ['IBM · Coursera','Python for Data Science and AI','2025'],
@@ -107,15 +109,18 @@ ${[['sinif',880,561,t('KUAYZ kuantum eğitimi · Sınıf fotoğrafı','KUAYZ qua
 </div>`)}
  ${section('deneyim','03',nav.deneyim,jobs.map(([company,role,date,photos,copy])=>`<article class="job"><div><small>${date} · ${role}</small><h3>${company==='Prodrom'?'<a href="https://www.prodrom.com/">Prodrom ↗</a>':company}</h3><div>${copy}</div></div>${gallery(photos,company)}</article>`).join(''))}
  ${section('projeler','04',nav.projeler,projects.map(([name,tech,git,images,rows])=>`<div class="project"><details><summary>${name}</summary><p class="tech">${tech}</p><dl>${rows.split('|').map((v,i)=>`<dt>${labels[i]}</dt><dd>${v}</dd>`).join('')}</dl>${repo(git)}</details>${images.length?gallery(images,name):''}</div>`).join('')+`<details><summary>${t('Proje arşivi','Project archive')}</summary><p>${t('Kütüphane yönetimi','Library management')} · Java ${repo('java-library-system')}</p><p>${t('Okul giriş sistemi','School entrance')} · PHP / SQL ${repo('school-entrance-system')}</p><p>${t('Elektrikli araç şarj yönetimi','EV charging')} · React</p><p>${t('Akıllı erişim','Smart access')} · Java</p></details>`)}
- ${section('sertifikalar','05',t('Eğitim ve sertifikalar','Education and certificates'),`<h3>${t('Fırat Üniversitesi · Yazılım Mühendisliği','Fırat University · Software Engineering')}</h3><p>2023 — 2027 (${t('beklenen','expected')}) · ${t('Arapça (ana dil) · Türkçe C2 · İngilizce B2','Arabic (native) · Turkish C2 · English B2')}</p>${courses.map(([issuer,name,date,img])=>`<div class="course"><b>${issuer}</b><span>${img?`<a class="link" href="media/${img}.webp">${name} ↗</a>`:name}</span><small>${date}</small></div>`).join('')}
- <h3 class="events-title">${t('Etkinlikler ve gönüllülük','Events and volunteering')}</h3>
- ${[
+ ${section('sertifikalar','05',t('Eğitim ve sertifikalar','Education and certificates'),`
+ <article class="job"><div><h3>${t('Fırat Üniversitesi · Yazılım Mühendisliği','Fırat University · Software Engineering')}</h3>
+ <p>2023 — 2027 (${t('beklenen','expected')})</p><p>${t('Arapça (ana dil) · Türkçe C2 · İngilizce B2','Arabic (native) · Turkish C2 · English B2')}</p></div>
+ ${gallery(['firat-uni','arge-foto'],t('Fırat Üniversitesi · Kampüs ve Ar-Ge','Fırat University · Campus and R&D'))}</article>
+ ${courses.map(([issuer,name,date,img])=>`<div class="course"><b>${issuer}</b><span>${name}</span><small>${date}</small>${img?gallery([img],name):''}</div>`).join('')}
+ ${activityGroup(t('Etkinlikler','Events'),[
  ['PropTech Ideathon · Finalist',['ideathon-grup','ideathon-trimind']],
- [t('Dijital Vizyon · Yapay Zekâ ve Dijital Dönüşüm','Digital Vision · AI and Digital Transformation'),['dijital-vizyon-calisma','dijital-vizyon-sertifika']],
- [t('Proje Yazım Eğitimi','Project Writing'),['sertifika-proje-yazim']],
- [t('Fırat Üniversitesi · Kampüs ve Ar-Ge','Fırat University · Campus and R&D'),['firat-uni','arge-foto']],
- [t('T3 Vakfı · Gönüllü','T3 Foundation · Volunteer'),['t3-logo']],
- ['UN Volunteers',['unv-logo']]
- ].map(([name,photos])=>`<article class="event"><h3>${name}</h3>${gallery(photos,name)}</article>`).join('')}`)}
+ [t('Dijital Vizyon · Hackathon','Digital Vision · Hackathon'),['dijital-vizyon-calisma']]
+ ])}
+ ${activityGroup(t('Gönüllülük','Volunteering'),[
+ [t('T3 Vakfı · Elazığ','T3 Foundation · Elazığ'),['t3-logo']],
+ [t('Birleşmiş Milletler Gönüllüleri · Çevrim içi','UN Volunteers · Online'),['unv-logo']]
+ ])}`)}
  `)
 }

@@ -1,4 +1,4 @@
-*{box-sizing:border-box}
+﻿*{box-sizing:border-box}
 :root{color-scheme:dark;--paper:#0b203c;--ink:#f7d995;--muted:#dfc99e;--accent:#f3c565;--gold:#eab64e;--line:#586078;--wash:#122c4e;--serif:Georgia,'Times New Roman',serif}
 [data-theme=dark]{color-scheme:dark;--paper:#061328;--ink:#f7d995;--muted:#dfc99e;--accent:#f4ce7c;--gold:#efbd58;--line:#374962;--wash:#102540}
 body{background:var(--paper);color:var(--ink);width:min(1160px,89%);margin:auto;font:16px/1.6 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
@@ -202,7 +202,7 @@ main section,footer{scroll-margin-top:68px}
 .kuayz-gallery{gap:6%;padding-bottom:26px}
 .event,.project:has(.photos){display:grid;grid-template-columns:56% 40%;gap:4%;align-items:center;border-top:1px solid var(--line);padding-block:16px}
 .project:has(.photos) details{border:0}
-.event h3{font-size:clamp(23px,2.4vw,34px)}
+.event h4{font:normal clamp(23px,2.4vw,34px)/1.2 var(--serif);margin:12px 0}
 .events-title{margin:56px 0 24px;color:var(--gold)}
 #viewer{background:var(--paper);border:1px solid var(--gold);padding:10px;max-width:94vw;max-height:94dvh}
 #viewer::backdrop{background:#020b1be8}
@@ -239,3 +239,6 @@ section h2 small,footer small{text-transform:none}
 .sphere{overflow:clip;overflow-clip-margin:16px}
 .portrait{overflow:clip;overflow-clip-margin:12px}
 .kuayz-gallery img[src$="kuayz-atolye.webp"]{object-position:72% center}
+.course .photos{grid-column:2;justify-content:start;padding:8px}
+.course .sphere{max-width:130px}
+@media(max-width:650px){.course .photos{grid-column:1;justify-content:center}}
