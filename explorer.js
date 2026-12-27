@@ -1,4 +1,4 @@
-﻿// Angles are chapter bookmarks. No random outcome or physics simulation.
+// Angles are chapter bookmarks. No random outcome or physics simulation.
 (() => {
   const en = document.documentElement.lang === 'en'
   const t = (tr,eng) => en ? eng : tr
@@ -109,12 +109,19 @@
     }
     update()
     const title=section.querySelector('h2')
-    title.after(panel)
-    const jump=document.createElement('a')
+    const jump=document.createElement('button')
     jump.className='try-angle'
-    jump.href='#'+section.id
-    jump.textContent=t('Açıyla keşfet','Explore by angle')+' ↗'
-    title.after(jump)
+    jump.type='button'
+    panel.id='dial-'+section.id
+    jump.setAttribute('aria-controls',panel.id)
+    jump.textContent=t('Kübitle keşfet','Explore with a qubit')
+    function expand(open){
+      panel.hidden=!open
+      jump.setAttribute('aria-expanded',String(open))
+    }
+    expand(false)
+    jump.onclick=()=>expand(panel.hidden)
+    title.after(jump,panel)
   }
   chapters.forEach(instrument)
 })()

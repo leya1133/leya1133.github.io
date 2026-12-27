@@ -1,4 +1,4 @@
-﻿*{box-sizing:border-box}
+*{box-sizing:border-box}
 :root{color-scheme:dark;--paper:#0b203c;--ink:#f7d995;--muted:#dfc99e;--accent:#f3c565;--gold:#eab64e;--line:#586078;--wash:#122c4e;--serif:Georgia,'Times New Roman',serif}
 [data-theme=dark]{color-scheme:dark;--paper:#061328;--ink:#f7d995;--muted:#dfc99e;--accent:#f4ce7c;--gold:#efbd58;--line:#374962;--wash:#102540}
 body{background:var(--paper);color:var(--ink);width:min(1160px,89%);margin:auto;font:16px/1.6 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
@@ -126,7 +126,7 @@ dd{margin-bottom:8px}
 .layers a:is(:hover,:focus-visible):after{background:#fff6bf;box-shadow:0 0 12px 3px #eeb957}
 .stage{transition:filter .24s}
 #all{display:flex;justify-content:space-between;gap:14px;padding-top:24px}
-body:has(main section:target,footer:target) main section:not(:target){display:none}
+
 main section,footer{scroll-margin-top:68px}
 @media(max-width:650px){
   #machine{padding:22px 3%}
@@ -192,10 +192,10 @@ section h2 small,footer small{text-transform:none}
 @media(max-width:650px){.course .photos{grid-column:1;justify-content:center}}
 
 .pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:36px;padding:16px 0;border-block:1px solid var(--line)}
-.pager:first-child{display:none;margin:0 0 32px}
-:target>.pager:first-child{display:grid}
-:target:has(>.pager){padding-top:16px;scroll-margin-top:16px}
-body:has(main section:target) footer>.pager{display:none}
+
+
+main section,footer{scroll-margin-top:0}
+
 .pager a{display:grid;gap:4px;margin:0;font-size:clamp(13px,1.8vw,18px);font-weight:600}
 .pager span{font:clamp(11px,1.3vw,13px) monospace;color:var(--muted)}
 .pager a:last-child{text-align:right}
@@ -244,20 +244,8 @@ body:has(main section:target) footer>.pager{display:none}
 #all{grid-area:2/2;padding:15px 0;justify-content:end;gap:26px}
 #all a{font:13px monospace}
 .home section{grid-column:1/-1;border-top:1px solid var(--line)}
-.home section:not(:target){padding-inline:4%}
+.home section{padding-inline:4%}
 .home footer{border-color:var(--line)}
-@media(min-width:1051px){
- .home:has(main section:target) main{grid-template-columns:minmax(0,59fr) minmax(0,41fr);align-items:start}
- .home:has(main section:target) :is(.hero,.explore){display:none}
- .home:has(main section:target) #machine{position:sticky;top:8px;grid-area:1/2}
- .home:has(main section:target) .layers a{height:clamp(56px,5.6vw,88px)}
- .home:has(main section:target) .layers strong{font-size:clamp(18px,1.65vw,26px)}
- .home main section:target{grid-area:1/1;border:0}
- .home main section:target :is(.job,.study){grid-template-columns:1fr;gap:20px;padding:30px 0}
- .home main section:target .plot svg{max-width:360px;display:block;margin:auto}
- .home main section:target h2{font-size:clamp(38px,4vw,64px)}
- .home main section:target .course{font-size:14px}
-}
 @media(max-width:1050px){
  .home main{display:block}
  .home .hero{max-width:680px;margin:auto;padding:40px 0 22px}
@@ -266,7 +254,7 @@ body:has(main section:target) footer>.pager{display:none}
  .layers a{height:clamp(51px,13vw,96px)}
  .layers strong{font-size:clamp(18px,4.8vw,28px)}
  #all{justify-content:space-between}
- .home section:not(:target){padding-inline:0}
+ .home section{padding-inline:0}
 }
 @media(max-width:800px){
  .home header{height:auto}
@@ -343,18 +331,18 @@ body:has(main section:target) footer>.pager{display:none}
 @media(prefers-reduced-motion:no-preference){
  .identity.arrive,.intro.arrive,.paper .arrive:not(.flow),
  .arrive:is(.events-title,.event,.course,.project),footer.arrive>h2{
-   animation:rise .58s cubic-bezier(.2,.75,.25,1) backwards
+   animation:rise .4s cubic-bezier(.2,.75,.25,1) backwards
  }
  .intro.arrive{animation-delay:.13s}
- section h2.arrive{animation:headline .64s cubic-bezier(.22,.75,.22,1) backwards}
- .arrive:is(.study,.job)>div:first-child{animation:rise .62s .09s ease-out backwards}
+ section h2.arrive{animation:rise .36s ease-out backwards}
+ .arrive:is(.study,.job)>div:first-child{animation:rise .4s .04s ease-out backwards}
  .arrive:is(.study,.job,.event,.project,.course){position:relative;border-top-color:transparent}
  .arrive:is(.study,.job,.event,.project,.course):before{
    content:'';position:absolute;top:0;left:0;right:0;height:1px;
-   background:var(--line);transform-origin:left;animation:rule .74s ease-out backwards
+   background:var(--line);transform-origin:left;animation:rule .45s ease-out backwards
  }
- .print.arrive img{animation:unfold .85s .08s cubic-bezier(.19,.8,.3,1) backwards}
- .print.arrive:nth-child(even) img{animation-delay:.21s}
+ .print.arrive img{animation:rise .42s ease-out backwards}
+ .print.arrive:nth-child(even) img{animation-delay:.06s}
  .print.arrive span{animation:rise .48s .29s backwards}
  .print:after{transition:opacity .25s}
  .arrive .plot :is(polyline,path){stroke-dasharray:1;animation:draw 1.35s .12s ease-out backwards}
@@ -362,16 +350,16 @@ body:has(main section:target) footer>.pager{display:none}
  .flow.arrive li{animation:rise .48s calc(var(--order)*90ms) backwards}
  .pager:first-child{animation:enter .35s ease-out}
 }
-@keyframes rise{from{opacity:.12;translate:0 24px}}
+@keyframes rise{from{opacity:.55;translate:0 9px}}
 @keyframes headline{from{opacity:.2;translate:var(--slide,14px) 16px;clip-path:inset(0 0 75% 0)}to{clip-path:inset(0 -2px -10px 0)}}
 @keyframes rule{from{transform:scaleX(0)}}
 @keyframes unfold{from{clip-path:inset(0 100% 0 0);translate:0 12px}to{clip-path:inset(0)}}
 #kuayz .job{display:block}
 
 /* The reading list stays available without using the dial. */
-.angle-panel,:target>.try-angle{display:none}
+
 .try-angle{display:inline-block;margin:0 0 22px;color:var(--gold);font-size:14px}
-:target>.angle-panel{display:grid;grid-template-columns:minmax(140px,220px) 1fr;align-items:center;gap:8px 6%;margin:18px 0 32px;padding:20px 5%;border-block:1px solid var(--line);background:linear-gradient(115deg,#15396580,transparent);max-width:780px}
+.angle-panel:not([hidden]){display:grid;grid-template-columns:minmax(140px,220px) 1fr;align-items:center;gap:8px 6%;margin:18px 0 32px;padding:20px 5%;border-block:1px solid var(--line);background:linear-gradient(115deg,#15396580,transparent);max-width:780px}
 .angle-panel p{grid-column:1/-1;margin:4px 0;font-size:14px}
 .compass svg{display:block;width:100%;touch-action:none;user-select:none;cursor:grab;color:var(--accent)}
 .compass svg:active{cursor:grabbing}
@@ -398,7 +386,7 @@ body:has(main section:target) footer>.pager{display:none}
 .result>a:not(.print){display:block;font-size:22px;text-decoration:underline}
 body:has(.discovery[open]){overflow:hidden}
 @media(max-width:650px){
- :target>.angle-panel{grid-template-columns:37% 1fr;gap:14px 4%;padding:16px 0;margin-bottom:20px}
+ .angle-panel:not([hidden]){grid-template-columns:37% 1fr;gap:14px 4%;padding:16px 0;margin-bottom:20px}
  .preview{font-size:18px}
  .tuner label,.angle-panel p{font-size:13px}
  .tuner output{font-size:16px}
@@ -408,8 +396,31 @@ body:has(.discovery[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:no-preference){
  .needle{transition:transform .32s cubic-bezier(.21,.84,.29,1.12)}
- :target>.angle-panel{animation:rise .5s ease-out}
+ .angle-panel:not([hidden]){animation:rise .3s ease-out}
  .discovery[open]{animation:resolve-state .36s ease-out}
  .discovery[open] .result{animation:rise .48s .08s backwards}
 }
 @keyframes resolve-state{from{opacity:.15;transform:translateY(18px) scale(.96)}}
+/* Continuous reading view */
+.home main section,.home footer{padding-block:clamp(36px,5vw,76px) 0;max-width:1100px;width:100%;margin-inline:auto}
+.home footer{margin-top:0;padding-bottom:36px}
+.home section h2,.home footer h2{margin-bottom:16px;font-size:clamp(34px,3.6vw,52px);line-height:1.1}
+.home section h2 small,.home footer>small{font:12px monospace;letter-spacing:.08em;color:var(--muted)}
+.home section .pager,.home footer .pager{border-bottom:none;padding:20px 0;margin-top:24px}
+.pager a{display:block;font-size:14px;font-weight:500}
+.pager .hub{display:grid;border:0;color:var(--muted);font:13px monospace}
+.try-angle{display:inline-flex;align-items:center;gap:10px;width:auto;height:40px;border:0;border-radius:0;margin:0 0 16px;padding:0;font:500 14px system-ui;color:var(--accent)}
+.try-angle:before{content:"+";font-size:18px}
+.try-angle[aria-expanded=true]:before{content:"−"}
+.angle-panel:not([hidden]){margin-top:0}
+.home .study,.home .job{padding-block:32px}
+.home .study p,.home .job p,.home details p{max-width:65ch;line-height:1.7}
+.home .study h3,.home .job h3{font-size:clamp(26px,2.65vw,37px)}
+.home .intro p{margin-bottom:8px}
+.home .intro{margin-block:24px}
+.home:before{opacity:.45}
+#machine:before{opacity:.45}
+#all{display:none}
+@media(min-width:1051px){.home .explore{display:none}}
+@media(max-width:650px){.pager a{font-size:12px}.home .study,.home .job{padding-block:22px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

@@ -1,4 +1,4 @@
-﻿// The six cryostat stages double as chapter links.
+// The six cryostat stages double as chapter links.
 const repeat = (count, draw) => Array.from({length:count}, (_,i) => draw(i)).join('')
 const metal = (id, colors) => `<linearGradient id="${id}">${colors.split(' ').map((color,i,all) =>
   `<stop offset="${i/(all.length-1)}" stop-color="#${color}"/>`).join('')}</linearGradient>`
@@ -47,7 +47,7 @@ function cryostat(){
   </g></svg>`
 }
 module.exports = (t,nav) => `<div id="machine">
-  <div class="instrument"><small>${t('Bölüm seç · Açıyla keşfet','Pick a chapter · Explore by angle')}</small>
+  <div class="instrument"><small>${t('Bölüm seç','Choose a chapter')}</small>
   <button hidden id="motion" aria-label="${t('Hareketi duraklat','Pause motion')}">Ⅱ</button></div>
   <h2>${t('Bir kübit seç','Choose a qubit')}</h2>
   <div class="assembly">
@@ -59,5 +59,4 @@ module.exports = (t,nav) => `<div id="machine">
     </div>
   </div>
 </div>
-<div id="all"><a class="link" href="#machine">↑ ${t('Katmanlara dön','Back to layers')}</a>
-<a class="link" href="#all">${t('Tüm bölümleri göster','Show all chapters')}</a></div>`
+<div id="all"><a class="link" href="#research">${t('Tüm bölümleri oku','Read all chapters')} ↓</a></div>`

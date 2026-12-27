@@ -1,4 +1,4 @@
-﻿// Orthographic projection of the six plates and their cable harnesses.
+// Orthographic projection of the six plates and their cable harnesses.
 (() => {
   const assembly = document.querySelector('.assembly')
   if (!assembly) return
@@ -118,8 +118,8 @@
     if(!visible||document.hidden)return
     if(!paused && time-last<32){refresh();return}
     if(!paused){
-      phase+=Math.min(64,time-last)*.00017
-      tilt+=(aim-tilt)*.08
+      phase+=Math.min(64,time-last)*.000085
+      tilt+=(aim-tilt)*.055
     }
     last=time
     draw()

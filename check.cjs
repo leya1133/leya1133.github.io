@@ -1,4 +1,4 @@
-﻿// Run with Playwright available on the Node module path.
+// Run with Playwright available on the Node module path.
 const { chromium } = require('playwright')
 const fs = require('node:fs')
 const { pathToFileURL, fileURLToPath } = require('node:url')
@@ -55,7 +55,7 @@ async function check() {
     for (const width of [390, 1440]) {
       await page.setViewportSize({width,height:850})
       await page.goto(pathToFileURL('index.html').href)
-      await page.click('.explore')
+      await page.locator('#machine').scrollIntoViewIfNeeded()
       await page.waitForSelector('.assembly canvas')
       const motion=page.locator('#motion')
       assert.equal(await motion.getAttribute('aria-pressed'),'true')
@@ -66,19 +66,19 @@ async function check() {
         const row = page.locator('.layers a').nth(i)
         await row.click({position:{x:50,y:20}})
         assert.equal(new URL(page.url()).hash, '#'+id)
-        assert.equal(await page.locator('main section:visible').count(),i===5 ? 0 : 1)
-        await page.click('#all a:first-child')
+        assert.equal(await page.locator('main section:visible').count(),5)
+        await page.click(':target .hub')
       }
       await page.click('.layers a:first-child')
       const ids=['research','kuayz','deneyim','projeler','sertifikalar','iletisim']
       for (const dir of [1,-1]) {
         for(let i=0;i<ids.length;i++){
           const links=page.locator(':target > .pager [data-step="'+dir+'"]')
-          await links.nth(i%2).click()
+          await links.click()
           assert.equal(new URL(page.url()).hash, '#'+ids[(ids.length+dir*(i+1))%ids.length])
         }
       }
-      await page.click('#all a:last-child')
+      await page.click(':target .hub')
       assert.equal(await page.locator('main section:visible').count(),5)
       assert.equal(await page.locator('.layers span').count(),6)
       await page.locator('.kuayz-gallery .print').first().click()
@@ -95,6 +95,8 @@ async function check() {
       for(const id of ['research','kuayz','deneyim','projeler','sertifikalar','iletisim']){
         await page.evaluate(key=>{location.hash=key},id)
         const panel=page.locator('#'+id+' .angle-panel')
+        assert.equal(await panel.isVisible(),false)
+        await page.locator('#'+id+' .try-angle').click()
         await panel.waitFor({state:'visible'})
         const size=1+Number(await panel.locator('input').getAttribute('max'))
         const titles=new Set()

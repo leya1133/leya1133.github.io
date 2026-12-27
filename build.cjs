@@ -1,4 +1,4 @@
-﻿const fs=require('node:fs')
+const fs=require('node:fs')
 const site='https://portfolyo-seven-beta.vercel.app/'
 const github='https://github.com/leya1133'
 const linkedin='https://www.linkedin.com/in/layan-bassout-6055172a5/'
@@ -16,11 +16,11 @@ for(const en of [false,true]){
    function step(direction){
      const index=(current+direction+chapters.length)%chapters.length
      const target=chapters[index]
-     const label=direction<0?t('← Önceki kübit','← Previous qubit'):t('Sonraki kübit →','Next qubit →')
-     return `<a data-step="${direction}" href="#${target}"><span>${label}</span>Qubit ${index+1} · ${nav[target]}</a>`
+     const label=nav[target]
+     return `<a data-step="${direction}" href="#${target}">${direction<0?'← '+label:label+' →'}</a>`
    }
    return `<div class="pager" role="navigation" aria-label="${t('Kübitler arası geçiş','Qubit navigation')}">
-     ${step(-1)}<a class="hub" href="#machine" aria-label="${t('Katmanlara dön','Back to layers')}">${current+1}/${chapters.length}</a>${step(1)}
+     ${step(-1)}<a class="hub" href="#machine" aria-label="${t('Katmanlara dön','Back to layers')}">${t('Menü','Menu')}</a>${step(1)}
    </div>`
  }
  const availability=t('Bahar 2027 · Uzun dönem iş yeri eğitimine açığım','Spring 2027 · Open to long-term work placements')
@@ -41,7 +41,7 @@ for(const en of [false,true]){
 <div class="tools"><a id="language" href="${file(id,!en)}" aria-label="${t('English','Türkçe')}">${t('<b>TR</b> / EN','TR / <b>EN</b>')}</a>
 <button id="theme" aria-label="${t('Gece laciverti','Midnight navy')}">◐</button></div></header>
 <main id="main">${body}</main><dialog id="viewer"><button aria-label="${t('Kapat','Close')}">×</button><img alt=""></dialog>
-<footer id="iletisim">${contactPager}<small>Qubit 6 — ${nav.iletisim}</small><h2>${t('Birlikte çalışalım.','Let’s work together.')}</h2><p>${availability}</p>
+<footer id="iletisim"><small>Qubit 6 — ${nav.iletisim}</small><h2>${t('Birlikte çalışalım.','Let’s work together.')}</h2><p>${availability}</p>
 <a class="link" href="mailto:${mail}">${mail} ↗</a> <a href="${linkedin}">LinkedIn ↗</a> <a href="${github}">GitHub ↗</a>${contactPager}</footer></body></html>`)
  }
  const experience=require('./experience.json')
@@ -98,9 +98,9 @@ for(const en of [false,true]){
  const research=studies.map(([id,name,status,question,stack,diagram,body],i)=>{
  const tag=`<small>Q0${i+1} / ${status}</small>`
  page(id,name+' | Layan Bassout',question,`<article class="paper"><a class="link" href="${home}#research">← ${nav.research}</a>${tag}<h1>${name}</h1><p class="lead">${question}</p><b>${stack}</b>${paragraphs(id)}<h2>${i?t('Deney planı','Experiment plan'):t('Sistem mimarisi','System architecture')}</h2>${diagram}${body}<a class="link" href="${file(studies[1-i][0])}">${studies[1-i][1]} →</a></article>`)
- return `<article class="study"><div>${tag}<h3><a href="${file(id)}">${name}</a></h3>${paragraphs(id)}<a class="link" href="${file(id)}">${t('Araştırmayı incele','Explore study')} ↗</a></div><div class="plot"><svg viewBox="0 0 400 136" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6">${i?[30,68,106].map((y,j)=>`<polyline points="${Array.from({length:400},(_,x)=>x+','+(y+Math.sin(x*.7+j)*Math.cos(x*.22)*Math.exp(-Math.abs(x-95-j*42)/50)*23).toFixed(1)).join(' ')}"/>`).join(''):`<path d="M30 28H370 M30 68H370 M30 108H370 M150 28V68 M263 68V108"/><g fill="currentColor"><circle cx="150" cy="28" r="4"/><circle cx="263" cy="68" r="4"/></g><circle cx="150" cy="68" r="10"/><circle cx="263" cy="108" r="10"/>${[[70,28,'H'],[206,68,'Z'],[320,108,'X']].map(([x,y,k])=>`<rect x="${x-14}" y="${y-14}" width="28" height="28" fill="var(--paper)"/><text x="${x}" y="${y+6}" text-anchor="middle" stroke="none" fill="currentColor">${k}</text>`).join('')}`}</svg><small>${i?t('Şematik sinyal','Signal schematic')+' · ':''}${stack}</small></div></article>`
+ return `<article class="study"><div>${tag}<h3><a href="${file(id)}">${name}</a></h3><p>${experience[id][en?'en':'tr'][0]}</p><a class="link" href="${file(id)}">${t('Araştırmayı incele','Explore study')} ↗</a></div><div class="plot"><svg viewBox="0 0 400 136" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6">${i?[30,68,106].map((y,j)=>`<polyline points="${Array.from({length:400},(_,x)=>x+','+(y+Math.sin(x*.7+j)*Math.cos(x*.22)*Math.exp(-Math.abs(x-95-j*42)/50)*23).toFixed(1)).join(' ')}"/>`).join(''):`<path d="M30 28H370 M30 68H370 M30 108H370 M150 28V68 M263 68V108"/><g fill="currentColor"><circle cx="150" cy="28" r="4"/><circle cx="263" cy="68" r="4"/></g><circle cx="150" cy="68" r="10"/><circle cx="263" cy="108" r="10"/>${[[70,28,'H'],[206,68,'Z'],[320,108,'X']].map(([x,y,k])=>`<rect x="${x-14}" y="${y-14}" width="28" height="28" fill="var(--paper)"/><text x="${x}" y="${y+6}" text-anchor="middle" stroke="none" fill="currentColor">${k}</text>`).join('')}`}</svg><small>${i?t('Şematik sinyal','Signal schematic')+' · ':''}${stack}</small></div></article>`
  }).join('')
- const section=(id,num,name,html)=>`<section id="${id}">${pager(id)}<h2><small>Qubit ${Number(num)} —</small> ${name}</h2>${html}${pager(id)}</section>`
+ const section=(id,num,name,html)=>`<section id="${id}"><h2><small>Qubit ${Number(num)} —</small> ${name}</h2>${html}${pager(id)}</section>`
  const desc=t('Fırat Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim. Yapay zekâ sistemleri geliştiriyor, kuantum yazılımının güvenilirliğini araştırıyorum.','I’m a final-year Software Engineering student at Fırat University. I build AI systems and research quantum software reliability.')
 
  page('index','Layan Bassout | AI Engineer &amp; Quantum Computing Researcher',desc,`
@@ -111,12 +111,12 @@ for(const en of [false,true]){
    </div>
    <div class="intro">
      <p>${t('Fırat Üniversitesi’nde yazılım mühendisliği son sınıf öğrencisiyim.','I’m a final-year software engineering student at Fırat University.')}</p>
-     <p>${t('Kuantum derleyicilerini test ediyorum. Qiskit bir devreyi sadeleştirdiğinde hâlâ aynı hesabı yaptığını nasıl anlayabiliriz?','I test quantum compilers. When Qiskit simplifies a circuit, how can we tell whether it still performs the same computation?')}</p>
+     <p>${t('Qiskit’in kuantum devrelerini sadeleştirirken hesaplamanın sonucunu koruyup korumadığını test ediyorum.','I test whether Qiskit preserves the result of a computation when it simplifies a quantum circuit.')}</p>
    </div>
    <p class="placement">${t('2027 baharında uzun dönem iş yeri eğitimi arıyorum.','I’m looking for a long-term placement for spring 2027.')} <b>${t('GNO 3,35/4,00','GPA 3.35/4.00')}</b></p>
    <div class="actions"><a class="primary" href="#research">${t('Araştırmalarımı incele','Explore research')} →</a><a download href="Layan_CV_2026.pdf">${t("CV’yi indir","Download CV")} ↓</a><a href="${github}">GitHub ↗</a><a href="${linkedin}">LinkedIn ↗</a></div>
  </div>
- <a class="explore" href="#machine">${t("Kuantum bilgisayarla ke\u015ffet","Explore the quantum computer")} ↓</a>
+ <a class="explore" href="#machine">${t("Bölümleri keşfet","Explore chapters")} ↓</a>
  ${require('./machine.cjs')(t,nav)}
  <script defer src="cryostat.js"></script><script defer src="explorer.js"></script>
  ${section('research','01',t('Kuantum araştırmaları','Quantum research'),research)}
