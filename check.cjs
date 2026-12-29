@@ -72,10 +72,10 @@ async function check() {
       await page.click('.layers a:first-child')
       const ids=['research','kuayz','deneyim','projeler','sertifikalar','iletisim']
       for (const dir of [1,-1]) {
-        for(let i=0;i<ids.length;i++){
+        for(let i=1;i<ids.length;i++){
           const links=page.locator(':target > .pager [data-step="'+dir+'"]')
           await links.click()
-          assert.equal(new URL(page.url()).hash, '#'+ids[(ids.length+dir*(i+1))%ids.length])
+          assert.equal(new URL(page.url()).hash, '#'+ids[dir===1?i:ids.length-1-i])
         }
       }
       await page.click(':target .hub')

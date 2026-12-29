@@ -9,6 +9,9 @@
     <div class="result"></div><button class="again">${t('Başka açı seç','Choose another angle')} ↩</button>`
   document.body.append(dialog)
   dialog.querySelectorAll('button').forEach(button => button.onclick = () => dialog.close())
+  const next=document.createElement('button')
+  next.className='again'
+  dialog.append(next)
   dialog.onclick = event => { if(event.target === dialog) dialog.close() }
   window.addEventListener('hashchange',()=>dialog.close())
 
@@ -104,6 +107,22 @@
       dialog.querySelector('.result').replaceChildren(clone)
       dialog.querySelector('small').textContent=name+' / '+angle(i)+'° · '+title
       dialog.setAttribute('aria-label',title)
+      const target=chapters[index+1]
+      next.textContent=target ? 'Qubit '+(index+2)+' →' : t('İş yeri eğitimi →','Work placement →')
+      next.onclick=()=>{
+        dialog.close()
+        if(target){
+          const toggle=target.querySelector('.try-angle')
+          if(toggle?.getAttribute('aria-expanded')==='false')toggle.click()
+          location.hash=target.id
+          toggle?.focus({preventScroll:true})
+          target.scrollIntoView()
+        }else{
+          const message=document.getElementById('availability')
+          message.focus()
+          message.scrollIntoView({block:'center'})
+        }
+      }
       dialog.showModal()
       dialog.scrollTop=0
     }

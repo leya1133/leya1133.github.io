@@ -14,9 +14,10 @@ for(const en of [false,true]){
  function pager(id){
    const current=chapters.indexOf(id)
    function step(direction){
-     const index=(current+direction+chapters.length)%chapters.length
+     const index=current+direction
+     if(index<0 || index>=chapters.length)return '<span></span>'
      const target=chapters[index]
-     const label=nav[target]
+     const label='Qubit '+(index+1)+' · '+nav[target]
      return `<a data-step="${direction}" href="#${target}">${direction<0?'← '+label:label+' →'}</a>`
    }
    return `<div class="pager" role="navigation" aria-label="${t('Kübitler arası geçiş','Qubit navigation')}">
@@ -41,8 +42,8 @@ for(const en of [false,true]){
 <div class="tools"><a id="language" href="${file(id,!en)}" aria-label="${t('English','Türkçe')}">${t('<b>TR</b> / EN','TR / <b>EN</b>')}</a>
 <button id="theme" aria-label="${t('Gece laciverti','Midnight navy')}">◐</button></div></header>
 <main id="main">${body}</main><dialog id="viewer"><button aria-label="${t('Kapat','Close')}">×</button><img alt=""></dialog>
-<footer id="iletisim"><small>Qubit 6 — ${nav.iletisim}</small><h2>${t('Birlikte çalışalım.','Let’s work together.')}</h2><p>${availability}</p>
-<a class="link" href="mailto:${mail}">${mail} ↗</a> <a href="${linkedin}">LinkedIn ↗</a> <a href="${github}">GitHub ↗</a>${contactPager}</footer></body></html>`)
+<footer id="iletisim"><small>Qubit 6 — ${nav.iletisim}</small><h2>${t('Birlikte çalışalım.','Let’s work together.')}</h2>
+<a class="link" href="mailto:${mail}">${mail} ↗</a> <a href="${linkedin}">LinkedIn ↗</a> <a href="${github}">GitHub ↗</a>${contactPager}<p id="availability" tabindex="-1">${availability}</p></footer></body></html>`)
  }
  const experience=require('./experience.json')
  const paragraphs=(key,links=[])=>experience[key][en?'en':'tr']
