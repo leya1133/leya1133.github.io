@@ -90,31 +90,15 @@ async function check() {
 ﻿    for(const [file,width] of [['index.html',320],['index-en.html',1440]]) {
       await page.setViewportSize({width,height:800})
       await page.goto(pathToFileURL(file).href)
-      assert.equal(await page.locator('.angle-panel').count(),6)
-      let total=0
-      for(const id of ['research','kuayz','deneyim','projeler','sertifikalar','iletisim']){
-        await page.evaluate(key=>{location.hash=key},id)
-        const panel=page.locator('#'+id+' .angle-panel')
-        assert.equal(await panel.isVisible(),false)
-        await page.locator('#'+id+' .try-angle').click()
-        await panel.waitFor({state:'visible'})
-        const size=1+Number(await panel.locator('input').getAttribute('max'))
-        const titles=new Set()
-        for(let i=0;i<size;i++){
-          const title=await panel.locator('.preview').textContent()
-          titles.add(title)
-          await panel.locator('.measure').evaluate(button=>button.click())
-          const modal=page.locator('.discovery[open]')
-          assert.ok((await modal.locator('.result-bar').textContent()).includes(title))
-          const overflow=await modal.evaluate(el=>Math.max(el.scrollWidth-el.clientWidth,document.documentElement.scrollWidth-innerWidth))
-          assert.ok(overflow<2,file+' '+id+' '+title+' '+overflow)
-          await modal.evaluate(el=>el.close())
-          await panel.locator('.advance').evaluate(button=>button.click())
-        }
-        assert.equal(titles.size,size,id)
-        total+=size
+      assert.equal(await page.locator('.try-angle,.angle-panel,.discovery').count(),0)
+      for(const link of await page.locator('.layers a').all()){
+        const target=await link.getAttribute('href')
+        await link.click()
+        assert.equal(new URL(page.url()).hash,target)
+        await page.locator(target+' > h2').waitFor({state:'visible'})
       }
-      console.log(file,total,'angles OK')
+      assert.equal(await page.locator('footer > #availability:last-child').count(),1)
+      console.log(file,'direct navigation OK')
     }
     assert.deepEqual(errors, [])
   } finally {

@@ -119,7 +119,7 @@ for(const en of [false,true]){
  </div>
  <a class="explore" href="#machine">${t("Bölümleri keşfet","Explore chapters")} ↓</a>
  ${require('./machine.cjs')(t,nav)}
- <script defer src="cryostat.js"></script><script defer src="explorer.js"></script>
+ <script defer src="cryostat.js"></script>
  ${section('research','01',t('Kuantum araştırmaları','Quantum research'),research)}
  ${section('kuayz','02',t('KUAYZ · Kuantum Yapay Zekâ Topluluğu','KUAYZ · Quantum AI Club'),`<article class="job"><div><small>${t('Fırat Üniversitesi · Kasım 2026 – Devam ediyor','Fırat University · November 2026 – Present')}</small><h3>${t('Çekirdek ekip üyesi','Core team member')}</h3><p>${t('Akademik danışman','Academic advisor')} · Prof. Dr. Mehmet Karaköse</p>${paragraphs('kuayz')}<a class="link" href="media/kuayz-sertifika.webp">${t('KUAYZ belgesi','KUAYZ certificate')} &#8599;</a></div></article>
 <div class="kuayz-gallery">
@@ -127,7 +127,9 @@ ${[['sinif',880,561,t('KUAYZ kuantum eğitimi · Sınıf fotoğrafı','KUAYZ qua
    ['atolye',962,506,t('KUAYZ · Millî Teknoloji Atölyesi’nde grup fotoğrafı','KUAYZ · Group photo at the National Technology Workshop')]]
 .map(([id,w,h,alt])=>`<a class="print" href="media/kuayz-${id}.webp"><img loading="lazy" width="${w}" height="${h}" src="media/kuayz-${id}.webp" alt="${alt}"><span>${alt}</span></a>`).join('')}
 </div>`)}
- ${section('deneyim','03',nav.deneyim,jobs.map(([company,role,date,photos,copy])=>`<article class="job"><div><small>${date} · ${role}</small><h3>${company==='Prodrom'?'<a href="https://www.prodrom.com/">Prodrom ↗</a>':company}</h3><div>${copy}</div></div>${gallery(photos,company)}</article>`).join(''))}
+ ${section('deneyim','03',nav.deneyim,`<nav class="job-orbits" aria-label="${nav.deneyim}">
+ ${jobs.map(([company],i)=>`<a href="#job-${i}"><span aria-hidden="true" style="--tilt:${[-32,24,57][i]}deg"><i></i></span>${company}</a>`).join('')}
+ </nav>`+jobs.map(([company,role,date,photos,copy],i)=>`<article class="job" id="job-${i}" tabindex="-1"><div><small>${date} · ${role}</small><h3>${company==='Prodrom'?'<a href="https://www.prodrom.com/">Prodrom ↗</a>':company}</h3><div>${copy}</div></div>${gallery(photos,company)}</article>`).join(''))}
  ${section('projeler','04',nav.projeler,projects.map(([name,tech,git,images,key])=>`<div class="project"><details><summary>${name}</summary><p class="tech">${tech}</p>${paragraphs(key)}${repo(git)}</details>${images.length?gallery(images,name):''}</div>`).join('')+`<details><summary>${t('Proje arşivi','Project archive')}</summary><p>${t('Kütüphane yönetimi','Library management')} · Java ${repo('java-library-system')}</p><p>${t('Okul giriş sistemi','School entrance')} · PHP / SQL ${repo('school-entrance-system')}</p><p>${t('Elektrikli araç şarj yönetimi','EV charging')} · React</p><p>${t('Akıllı erişim','Smart access')} · Java</p></details>`)}
  ${section('sertifikalar','05',t('Eğitim ve sertifikalar','Education and certificates'),`
  <article class="job"><div><h3>${t('Fırat Üniversitesi · Yazılım Mühendisliği','Fırat University · Software Engineering')}</h3>
