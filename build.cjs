@@ -7,7 +7,7 @@ for(const en of [false,true]){
  const t=(tr,eng)=>en?eng:tr
  const file=(id,english=en)=>id+(english?'-en':'')+'.html'
  const home=file('index')
- const repo=name=>name?`<a class="link" href="${github}/${name}">GitHub ↗</a>`:''
+ const repo=name=>name?`<a class="link" href="${name.startsWith('https://github.com/') ? name : github+'/'+name}">GitHub ↗</a>`:''
  const gallery=(names,alt)=>`<div class="photos">${names.map((n,i)=>`<a class="print" href="media/${n}.webp"><img loading="lazy" src="media/${n}.webp" alt="${alt} · ${i+1}"></a>`).join('')}</div>`
  const nav={research:t('Araştırma','Research'),kuayz:'KUAYZ',deneyim:t('Deneyim','Experience'),projeler:t('Projeler','Projects'),sertifikalar:t('Eğitim','Education'),iletisim:t('İletişim','Contact')}
  const chapters=Object.keys(nav)
@@ -52,7 +52,7 @@ for(const en of [false,true]){
  [t('API-DocVerify – GitHub REST API Yazılım Testi','API-DocVerify – GitHub REST API Testing'),'GitHub REST API · OpenAPI · Swagger UI · FastAPI','Yaz-l-m-ge-erleme-API-doc',[],'api'],
  [t('TEKNOFEST 2026 – 5G ve YZ Destekli Akıllı Yol Güvenliği, FifthWave','TEKNOFEST 2026 – FifthWave, 5G and AI for Road Safety'),'YOLOv11 · 5G CAMARA QoD · WebRTC · WebSocket','fifthwave-smart-road-safety',['teknofest-fifthwave','teknofest-puan'],'fifthwave'],
  [t('RF Modülasyon Sınıflandırma – Derin Öğrenme ve Sinyal İşleme','RF Modulation Classification – Deep Learning and Signal Processing'),'RadioML 2018 · 1D-ResNet · db4','',[],'rf'],
- [t('TÜBİTAK 2209-A – YZ Destekli Deprem Sonrası Hızlı Yardım ve Koordinasyon','TÜBİTAK 2209-A – AI for Rapid Post-Earthquake Relief and Coordination'),'React · PWA · Service Worker · WebSocket · NLP','',['tubitak'],'tubitak'],
+ [t('TÜBİTAK 2209-A – YZ Destekli Deprem Sonrası Hızlı Yardım ve Koordinasyon','TÜBİTAK 2209-A – AI for Rapid Post-Earthquake Relief and Coordination'),'React · PWA · Service Worker · WebSocket · NLP','https://github.com/DepremSonrasiKoordinasyon/DepremSonras-Koordinasyon',['tubitak'],'tubitak'],
  [t('Kripto Para Fiyat Tahmin Platformu','Cryptocurrency Price Prediction Platform'),'FastAPI · React · TypeScript · XGBoost · LightGBM · Random Forest','',[],'crypto'],
  [t('Mindigo – Habitat ve UNICEF Gen-U Demo Day','Mindigo – Habitat and UNICEF Gen-U Demo Day'),t('Yapay zekâ · Ürün tasarımı','AI · Product design'),'', ['demoday-sahne','demoday-sunum'],'mindigo']
  ]
@@ -62,7 +62,7 @@ for(const en of [false,true]){
  ['Tahweel',t('Yapay Zekâ Mühendisi (Uzaktan)','AI Engineer (Remote)'),t('Şub 2026 – Eyl 2026','Feb 2026 – Sep 2026'),['tahweel'],paragraphs('tahweel')]
  ]
  const activityGroup=(title,items)=>`<div class="activity-group"><h3 class="events-title">${title}</h3>
- ${items.map(([name,photos])=>`<article class="event"><h4>${name}</h4>${gallery(photos,name)}</article>`).join('')}</div>`
+ ${items.map(([name,photos,description])=>`<article class="event"><h4>${name}</h4>${description?`<p>${description}</p>`:''}${photos.length?gallery(photos,name):''}</article>`).join('')}</div>`
  const courses=[
  ['Edureka','Quantum Computing Algorithms and Programming',t('Tamamlandı','Completed')],
  ['IBM · Coursera','Python for Data Science and AI','2025'],
@@ -141,6 +141,7 @@ ${[['sinif',880,561,t('KUAYZ kuantum eğitimi · Sınıf fotoğrafı','KUAYZ qua
  [t('Dijital Vizyon · Hackathon','Digital Vision · Hackathon'),['dijital-vizyon-calisma']]
  ])}
  ${activityGroup(t('Gönüllülük','Volunteering'),[
+ [t('Gönüllü Mentör · L’Oréal Türkiye 50+ Tekno Kadın Guru','Volunteer Mentor · L’Oréal Türkiye 50+ Tekno Kadın Guru'),[],t('L’Oréal Türkiye ve SistersLab’ın Tersine Mentorluk Programı’nda 50 yaş ve üzeri kadınların dijital becerilerini geliştirmelerine destek oluyorum.','I help women aged 50 and over develop digital skills through the reverse mentoring programme run by L’Oréal Türkiye and SistersLab.')],
  [t('T3 Vakfı · Elazığ','T3 Foundation · Elazığ'),['t3-logo']],
  [t('Birleşmiş Milletler Gönüllüleri · Çevrim içi','UN Volunteers · Online'),['unv-logo']]
  ])}`)}
