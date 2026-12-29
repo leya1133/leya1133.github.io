@@ -93,10 +93,10 @@
   },
   "tubitak": {
     "tr": [
-      "Kabul edilen araştırma projesinin yürütücüsüyüm. Gereksinimleri belirleyip çevrimdışı PWA (React, Service Worker), WebSocket ile gerçek zamanlı koordinasyon ve NLP tabanlı ihtiyaç sınıflandırması içeren çözüm mimarisini planladım. Proje tasarım aşamasındadır."
+      "TÜBİTAK 2209-A araştırma projesini yürütücü olarak tamamladım. Gereksinimleri belirleyip çevrimdışı PWA (React, Service Worker), WebSocket ile gerçek zamanlı koordinasyon ve NLP tabanlı ihtiyaç sınıflandırması içeren çözüm mimarisini planladım."
     ],
     "en": [
-      "I lead this accepted research project. I defined requirements and planned an offline PWA using React and a service worker, real-time coordination via WebSocket and NLP-based needs classification. The project is in the design phase."
+      "I led this TÜBİTAK 2209-A research project to completion. I defined requirements and planned an offline PWA using React and a service worker, real-time coordination via WebSocket and NLP-based needs classification."
     ]
   },
   "crypto": {

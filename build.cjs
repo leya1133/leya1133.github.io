@@ -56,9 +56,9 @@ for(const en of [false,true]){
  [t('Mindigo – Habitat ve UNICEF Gen-U Demo Day','Mindigo – Habitat and UNICEF Gen-U Demo Day'),t('Yapay zekâ · Ürün tasarımı','AI · Product design'),'', ['demoday-sahne','demoday-sunum'],'mindigo']
  ]
  const jobs=[
- ['Tahweel',t('Yapay Zekâ Mühendisi (Uzaktan)','AI Engineer (Remote)'),t('Şub 2026 – Eyl 2026','Feb 2026 – Sep 2026'),['tahweel'],paragraphs('tahweel')],
  ['Prodrom',t('Yapay Zekâ Mühendisliği Stajyeri','AI Engineering Intern'),t('Tem 2026 – Ağu 2026','Jul 2026 – Aug 2026'),['prodrom-calisma','prodrom-teknokent'],paragraphs('prodrom',['cve-pulse','test-your-idea'])],
- ['AppBerrySoft',t('Yazılım Mühendisliği Stajyeri','Software Engineering Intern'),t('Tem 2025 – Ağu 2025','Jul 2025 – Aug 2025'),['appberrysoft'],paragraphs('appberry')]
+ ['AppBerrySoft',t('Yazılım Mühendisliği Stajyeri','Software Engineering Intern'),t('Tem 2025 – Ağu 2025','Jul 2025 – Aug 2025'),['appberrysoft'],paragraphs('appberry')],
+ ['Tahweel',t('Yapay Zekâ Mühendisi (Uzaktan)','AI Engineer (Remote)'),t('Şub 2026 – Eyl 2026','Feb 2026 – Sep 2026'),['tahweel'],paragraphs('tahweel')]
  ]
  const activityGroup=(title,items)=>`<div class="activity-group"><h3 class="events-title">${title}</h3>
  ${items.map(([name,photos])=>`<article class="event"><h4>${name}</h4>${gallery(photos,name)}</article>`).join('')}</div>`

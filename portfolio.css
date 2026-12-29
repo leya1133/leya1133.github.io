@@ -424,3 +424,4 @@ body:has(.discovery[open]){overflow:hidden}
 @media(min-width:1051px){.home .explore{display:none}}
 @media(max-width:650px){.pager a{font-size:12px}.home .study,.home .job{padding-block:22px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.home #iletisim > p:first-of-type{font-size:clamp(1.25rem,1rem + 1vw,1.875rem);font-weight:600;line-height:1.35;text-wrap:balance}
